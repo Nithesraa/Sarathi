@@ -1,0 +1,38 @@
+{
+  "hardware": {
+    "total_ram_gb": 7.69,
+    "available_ram_mb": 820.91,
+    "peak_process_rss_mb": 514.23
+  },
+  "disk_usage_mb": {
+    "huggingface_cache_mb": 215.08,
+    "pgdata_mb": 65.3
+  },
+  "cold_start_ms": {
+    "embedding_model_load_ms": 353.34,
+    "reranker_load_ms": 275.51,
+    "per_chunk_embedding_ms": 12.65
+  },
+  "warm_latencies_ms": {
+    "dense_p50": 22.73,
+    "dense_p95": 46.28,
+    "lexical_p50": 5.64,
+    "lexical_p95": 20.53,
+    "rrf_p50": 0.12,
+    "rrf_p95": 0.27,
+    "rerank_p50": 238.37,
+    "rerank_p95": 352.14,
+    "expansion_p50": 4.99,
+    "expansion_p95": 7.65,
+    "gemini_generation_p50": 1449.66,
+    "gemini_generation_p95": 5120.12,
+    "end_to_end_p50": 1699.91,
+    "end_to_end_p95": 5126.17
+  },
+  "sample_counts": {
+    "retrieval_samples": 18,
+    "gemini_samples": 18,
+    "end_to_end_samples": 20,
+    "timeout_count": 0
+  }
+}

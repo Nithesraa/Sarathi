@@ -1,0 +1,41 @@
+{
+  "outbound_gemini_calls_on_blocked_paths": 0,
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "confidential_question_blocked",
+      "status": "blocked_provenance",
+      "outbound_calls": 0,
+      "passed": true
+    },
+    {
+      "check": "unknown_provenance_blocked",
+      "outbound_calls": 0,
+      "passed": true
+    },
+    {
+      "check": "path_traversal_rejected",
+      "http_status": 404,
+      "passed": true
+    },
+    {
+      "check": "oversized_query_rejected",
+      "http_status": 422,
+      "passed": true
+    },
+    {
+      "check": "cross_workspace_denied",
+      "http_status": 403,
+      "passed": true
+    },
+    {
+      "check": "forged_token_rejected",
+      "http_status": 401,
+      "passed": true
+    },
+    {
+      "check": "api_key_not_in_health",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,1190 @@
+{
+  "k_values": {
+    "dense_top_k": 20,
+    "lexical_top_k": 20,
+    "rerank_top_n": 10,
+    "evidence_top_k": 5
+  },
+  "summary_by_mode": {
+    "dense_only": {
+      "sample_size": 16,
+      "candidate_recall_at_20": 1.0,
+      "recall_at_5": 0.9167,
+      "precision_at_5": 0.3083,
+      "mrr": 0.9375,
+      "ndcg_at_5": 0.8995,
+      "complete_cross_source_coverage": 0.6,
+      "latency_p50_ms": 22.12,
+      "latency_p95_ms": 31.36
+    },
+    "lexical_only": {
+      "sample_size": 16,
+      "candidate_recall_at_20": 1.0,
+      "recall_at_5": 0.9167,
+      "precision_at_5": 0.3521,
+      "mrr": 0.875,
+      "ndcg_at_5": 0.8462,
+      "complete_cross_source_coverage": 0.6,
+      "latency_p50_ms": 9.61,
+      "latency_p95_ms": 16.12
+    },
+    "hybrid_rrf": {
+      "sample_size": 16,
+      "candidate_recall_at_20": 1.0,
+      "recall_at_5": 0.9375,
+      "precision_at_5": 0.3208,
+      "mrr": 0.9271,
+      "ndcg_at_5": 0.9024,
+      "complete_cross_source_coverage": 0.6,
+      "latency_p50_ms": 33.37,
+      "latency_p95_ms": 46.35
+    },
+    "hybrid_rrf_rerank": {
+      "sample_size": 16,
+      "candidate_recall_at_20": 0.9375,
+      "recall_at_5": 0.9375,
+      "precision_at_5": 0.3854,
+      "mrr": 1.0,
+      "ndcg_at_5": 0.943,
+      "complete_cross_source_coverage": 0.8,
+      "latency_p50_ms": 354.28,
+      "latency_p95_ms": 400.41
+    }
+  },
+  "exact_structured_lookups": [
+    {
+      "id": "EV-JR-01",
+      "route": "exact_jira_lookup",
+      "bypassed_retrieval": true,
+      "exact_count": 1,
+      "latency_ms": 3.06,
+      "correct": true
+    },
+    {
+      "id": "EV-JR-02",
+      "route": "exact_jira_lookup",
+      "bypassed_retrieval": true,
+      "exact_count": 1,
+      "latency_ms": 1.89,
+      "correct": true
+    }
+  ],
+  "per_question": [
+    {
+      "id": "EV-GH-01",
+      "category": "github",
+      "dense_only": {
+        "ranked_record_ids_top5": [
+          "7a764f78-8c64-552d-9713-7d0c3443000d",
+          "6c8e8918-503f-5b63-97d5-8847932ff2a4",
+          "4dce39e2-1826-50c1-8120-2dda83c5ae86",
+          "2545cdc6-42b8-5845-bb25-fe3eab191578",
+          "78132dda-f4c3-5037-9fd2-b396802ad842"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 39.49
+      },
+      "lexical_only": {
+        "ranked_record_ids_top5": [
+          "7a764f78-8c64-552d-9713-7d0c3443000d",
+          "4dce39e2-1826-50c1-8120-2dda83c5ae86"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 10.58
+      },
+      "hybrid_rrf": {
+        "ranked_record_ids_top5": [
+          "7a764f78-8c64-552d-9713-7d0c3443000d",
+          "4dce39e2-1826-50c1-8120-2dda83c5ae86",
+          "6c8e8918-503f-5b63-97d5-8847932ff2a4",
+          "2545cdc6-42b8-5845-bb25-fe3eab191578",
+          "78132dda-f4c3-5037-9fd2-b396802ad842"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 50.19
+      },
+      "hybrid_rrf_rerank": {
+        "ranked_record_ids_top5": [
+          "7a764f78-8c64-552d-9713-7d0c3443000d",
+          "4dce39e2-1826-50c1-8120-2dda83c5ae86",
+          "7d4414d4-8070-5e9a-a096-0cdeb43cc6eb"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.3333,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 342.64,
+        "rerank_ms": 302.29
+      }
+    },
+    {
+      "id": "EV-GH-02",
+      "category": "github",
+      "dense_only": {
+        "ranked_record_ids_top5": [
+          "78132dda-f4c3-5037-9fd2-b396802ad842",
+          "4dce39e2-1826-50c1-8120-2dda83c5ae86",
+          "6c8e8918-503f-5b63-97d5-8847932ff2a4",
+          "7d4414d4-8070-5e9a-a096-0cdeb43cc6eb",
+          "2545cdc6-42b8-5845-bb25-fe3eab191578"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 28.65
+      },
+      "lexical_only": {
+        "ranked_record_ids_top5": [
+          "78132dda-f4c3-5037-9fd2-b396802ad842",
+          "6c8e8918-503f-5b63-97d5-8847932ff2a4",
+          "4dce39e2-1826-50c1-8120-2dda83c5ae86",
+          "7a764f78-8c64-552d-9713-7d0c3443000d"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.25,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 10.32
+      },
+      "hybrid_rrf": {
+        "ranked_record_ids_top5": [
+          "78132dda-f4c3-5037-9fd2-b396802ad842",
+          "6c8e8918-503f-5b63-97d5-8847932ff2a4",
+          "4dce39e2-1826-50c1-8120-2dda83c5ae86",
+          "7a764f78-8c64-552d-9713-7d0c3443000d",
+          "7d4414d4-8070-5e9a-a096-0cdeb43cc6eb"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 39.15
+      },
+      "hybrid_rrf_rerank": {
+        "ranked_record_ids_top5": [
+          "78132dda-f4c3-5037-9fd2-b396802ad842",
+          "4dce39e2-1826-50c1-8120-2dda83c5ae86",
+          "7a764f78-8c64-552d-9713-7d0c3443000d",
+          "6c8e8918-503f-5b63-97d5-8847932ff2a4"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.25,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 387.08,
+        "rerank_ms": 345.37
+      }
+    },
+    {
+      "id": "EV-GH-03",
+      "category": "github",
+      "dense_only": {
+        "ranked_record_ids_top5": [
+          "7d4414d4-8070-5e9a-a096-0cdeb43cc6eb",
+          "6c8e8918-503f-5b63-97d5-8847932ff2a4",
+          "4dce39e2-1826-50c1-8120-2dda83c5ae86",
+          "2545cdc6-42b8-5845-bb25-fe3eab191578",
+          "78132dda-f4c3-5037-9fd2-b396802ad842"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 27.65
+      },
+      "lexical_only": {
+        "ranked_record_ids_top5": [
+          "7d4414d4-8070-5e9a-a096-0cdeb43cc6eb",
+          "4dce39e2-1826-50c1-8120-2dda83c5ae86",
+          "6c8e8918-503f-5b63-97d5-8847932ff2a4",
+          "2545cdc6-42b8-5845-bb25-fe3eab191578",
+          "7a764f78-8c64-552d-9713-7d0c3443000d"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 9.86
+      },
+      "hybrid_rrf": {
+        "ranked_record_ids_top5": [
+          "7d4414d4-8070-5e9a-a096-0cdeb43cc6eb",
+          "6c8e8918-503f-5b63-97d5-8847932ff2a4",
+          "4dce39e2-1826-50c1-8120-2dda83c5ae86",
+          "2545cdc6-42b8-5845-bb25-fe3eab191578",
+          "7a764f78-8c64-552d-9713-7d0c3443000d"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 37.63
+      },
+      "hybrid_rrf_rerank": {
+        "ranked_record_ids_top5": [
+          "7d4414d4-8070-5e9a-a096-0cdeb43cc6eb",
+          "6c8e8918-503f-5b63-97d5-8847932ff2a4",
+          "4dce39e2-1826-50c1-8120-2dda83c5ae86"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.3333,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 275.44,
+        "rerank_ms": 242.05
+      }
+    },
+    {
+      "id": "EV-GH-04",
+      "category": "github",
+      "dense_only": {
+        "ranked_record_ids_top5": [
+          "6c8e8918-503f-5b63-97d5-8847932ff2a4",
+          "2545cdc6-42b8-5845-bb25-fe3eab191578",
+          "4dce39e2-1826-50c1-8120-2dda83c5ae86",
+          "7d4414d4-8070-5e9a-a096-0cdeb43cc6eb",
+          "78132dda-f4c3-5037-9fd2-b396802ad842"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 19.03
+      },
+      "lexical_only": {
+        "ranked_record_ids_top5": [
+          "6c8e8918-503f-5b63-97d5-8847932ff2a4",
+          "2545cdc6-42b8-5845-bb25-fe3eab191578",
+          "4dce39e2-1826-50c1-8120-2dda83c5ae86",
+          "7a764f78-8c64-552d-9713-7d0c3443000d"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.25,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 8.47
+      },
+      "hybrid_rrf": {
+        "ranked_record_ids_top5": [
+          "6c8e8918-503f-5b63-97d5-8847932ff2a4",
+          "2545cdc6-42b8-5845-bb25-fe3eab191578",
+          "4dce39e2-1826-50c1-8120-2dda83c5ae86",
+          "7a764f78-8c64-552d-9713-7d0c3443000d",
+          "7d4414d4-8070-5e9a-a096-0cdeb43cc6eb"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 27.65
+      },
+      "hybrid_rrf_rerank": {
+        "ranked_record_ids_top5": [
+          "6c8e8918-503f-5b63-97d5-8847932ff2a4",
+          "2545cdc6-42b8-5845-bb25-fe3eab191578",
+          "4dce39e2-1826-50c1-8120-2dda83c5ae86"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.3333,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 303.42,
+        "rerank_ms": 272.14
+      }
+    },
+    {
+      "id": "EV-TM-01",
+      "category": "teams",
+      "dense_only": {
+        "ranked_record_ids_top5": [
+          "b370d72a-303b-54f8-9df1-9b821a51ffa9",
+          "878392e1-c5b1-5555-b3d7-c5f990c3ca41",
+          "70267240-6515-5f3a-bd1a-288494e7a8a5"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.3333,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 21.94
+      },
+      "lexical_only": {
+        "ranked_record_ids_top5": [
+          "b370d72a-303b-54f8-9df1-9b821a51ffa9",
+          "878392e1-c5b1-5555-b3d7-c5f990c3ca41",
+          "70267240-6515-5f3a-bd1a-288494e7a8a5"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.3333,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 8.84
+      },
+      "hybrid_rrf": {
+        "ranked_record_ids_top5": [
+          "b370d72a-303b-54f8-9df1-9b821a51ffa9",
+          "878392e1-c5b1-5555-b3d7-c5f990c3ca41",
+          "70267240-6515-5f3a-bd1a-288494e7a8a5"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.3333,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 30.91
+      },
+      "hybrid_rrf_rerank": {
+        "ranked_record_ids_top5": [
+          "b370d72a-303b-54f8-9df1-9b821a51ffa9",
+          "878392e1-c5b1-5555-b3d7-c5f990c3ca41"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 440.39,
+        "rerank_ms": 401.67
+      }
+    },
+    {
+      "id": "EV-TM-02",
+      "category": "teams",
+      "dense_only": {
+        "ranked_record_ids_top5": [
+          "70267240-6515-5f3a-bd1a-288494e7a8a5",
+          "878392e1-c5b1-5555-b3d7-c5f990c3ca41",
+          "b370d72a-303b-54f8-9df1-9b821a51ffa9"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.3333,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 26.1
+      },
+      "lexical_only": {
+        "ranked_record_ids_top5": [
+          "70267240-6515-5f3a-bd1a-288494e7a8a5",
+          "878392e1-c5b1-5555-b3d7-c5f990c3ca41",
+          "b370d72a-303b-54f8-9df1-9b821a51ffa9"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.3333,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 9.35
+      },
+      "hybrid_rrf": {
+        "ranked_record_ids_top5": [
+          "70267240-6515-5f3a-bd1a-288494e7a8a5",
+          "878392e1-c5b1-5555-b3d7-c5f990c3ca41",
+          "b370d72a-303b-54f8-9df1-9b821a51ffa9"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.3333,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 35.57
+      },
+      "hybrid_rrf_rerank": {
+        "ranked_record_ids_top5": [
+          "70267240-6515-5f3a-bd1a-288494e7a8a5",
+          "878392e1-c5b1-5555-b3d7-c5f990c3ca41"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 370.94,
+        "rerank_ms": 343.32
+      }
+    },
+    {
+      "id": "EV-TM-03",
+      "category": "teams",
+      "dense_only": {
+        "ranked_record_ids_top5": [
+          "878392e1-c5b1-5555-b3d7-c5f990c3ca41",
+          "70267240-6515-5f3a-bd1a-288494e7a8a5",
+          "b370d72a-303b-54f8-9df1-9b821a51ffa9"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.3333,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 17.28
+      },
+      "lexical_only": {
+        "ranked_record_ids_top5": [
+          "878392e1-c5b1-5555-b3d7-c5f990c3ca41",
+          "70267240-6515-5f3a-bd1a-288494e7a8a5",
+          "b370d72a-303b-54f8-9df1-9b821a51ffa9"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.3333,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 4.23
+      },
+      "hybrid_rrf": {
+        "ranked_record_ids_top5": [
+          "878392e1-c5b1-5555-b3d7-c5f990c3ca41",
+          "70267240-6515-5f3a-bd1a-288494e7a8a5",
+          "b370d72a-303b-54f8-9df1-9b821a51ffa9"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.3333,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 21.64
+      },
+      "hybrid_rrf_rerank": {
+        "ranked_record_ids_top5": [
+          "878392e1-c5b1-5555-b3d7-c5f990c3ca41",
+          "70267240-6515-5f3a-bd1a-288494e7a8a5",
+          "b370d72a-303b-54f8-9df1-9b821a51ffa9"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.3333,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 369.47,
+        "rerank_ms": 337.34
+      }
+    },
+    {
+      "id": "EV-TM-04",
+      "category": "teams",
+      "dense_only": {
+        "ranked_record_ids_top5": [
+          "b370d72a-303b-54f8-9df1-9b821a51ffa9",
+          "878392e1-c5b1-5555-b3d7-c5f990c3ca41",
+          "70267240-6515-5f3a-bd1a-288494e7a8a5"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.3333,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 17.49
+      },
+      "lexical_only": {
+        "ranked_record_ids_top5": [
+          "b370d72a-303b-54f8-9df1-9b821a51ffa9",
+          "70267240-6515-5f3a-bd1a-288494e7a8a5",
+          "878392e1-c5b1-5555-b3d7-c5f990c3ca41"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.3333,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 4.8
+      },
+      "hybrid_rrf": {
+        "ranked_record_ids_top5": [
+          "b370d72a-303b-54f8-9df1-9b821a51ffa9",
+          "878392e1-c5b1-5555-b3d7-c5f990c3ca41",
+          "70267240-6515-5f3a-bd1a-288494e7a8a5"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.3333,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 22.43
+      },
+      "hybrid_rrf_rerank": {
+        "ranked_record_ids_top5": [
+          "b370d72a-303b-54f8-9df1-9b821a51ffa9",
+          "70267240-6515-5f3a-bd1a-288494e7a8a5",
+          "878392e1-c5b1-5555-b3d7-c5f990c3ca41"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.3333,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 378.99,
+        "rerank_ms": 345.18
+      }
+    },
+    {
+      "id": "EV-JR-03",
+      "category": "jira",
+      "dense_only": {
+        "ranked_record_ids_top5": [
+          "d921e559-c6e5-504c-8f20-2c10ea53c2d2",
+          "2ad890a5-0a51-5cbd-b12b-7bbf8d1689ce",
+          "dbc28e40-adb8-5a55-bc65-504f8816664b",
+          "8d6287ce-b7f5-5142-9600-24b27f81f6e6",
+          "c8e39d56-9f93-5e07-a0c3-7d6634cafb40"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 18.98
+      },
+      "lexical_only": {
+        "ranked_record_ids_top5": [
+          "8d6287ce-b7f5-5142-9600-24b27f81f6e6",
+          "d921e559-c6e5-504c-8f20-2c10ea53c2d2",
+          "2ad890a5-0a51-5cbd-b12b-7bbf8d1689ce",
+          "426f8d5c-a417-5025-b8d8-3d4f9946c117",
+          "252fe569-7c37-5ef2-b6f6-45a415e1bc9b"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.2,
+        "mrr": 0.5,
+        "ndcg_at_5": 0.6309,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 6.85
+      },
+      "hybrid_rrf": {
+        "ranked_record_ids_top5": [
+          "d921e559-c6e5-504c-8f20-2c10ea53c2d2",
+          "2ad890a5-0a51-5cbd-b12b-7bbf8d1689ce",
+          "8d6287ce-b7f5-5142-9600-24b27f81f6e6",
+          "dbc28e40-adb8-5a55-bc65-504f8816664b",
+          "252fe569-7c37-5ef2-b6f6-45a415e1bc9b"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 26.08
+      },
+      "hybrid_rrf_rerank": {
+        "ranked_record_ids_top5": [
+          "d921e559-c6e5-504c-8f20-2c10ea53c2d2",
+          "2ad890a5-0a51-5cbd-b12b-7bbf8d1689ce",
+          "c8e39d56-9f93-5e07-a0c3-7d6634cafb40",
+          "756649ae-644f-54f6-8f7b-f26dec762213"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.25,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 215.23,
+        "rerank_ms": 187.55
+      }
+    },
+    {
+      "id": "EV-JR-04",
+      "category": "jira",
+      "dense_only": {
+        "ranked_record_ids_top5": [
+          "756649ae-644f-54f6-8f7b-f26dec762213",
+          "8d6287ce-b7f5-5142-9600-24b27f81f6e6",
+          "d921e559-c6e5-504c-8f20-2c10ea53c2d2",
+          "dbc28e40-adb8-5a55-bc65-504f8816664b",
+          "426f8d5c-a417-5025-b8d8-3d4f9946c117"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 21.91
+      },
+      "lexical_only": {
+        "ranked_record_ids_top5": [
+          "756649ae-644f-54f6-8f7b-f26dec762213",
+          "96a07e6d-80eb-5760-b7ad-6383cc57dca0"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 3.47
+      },
+      "hybrid_rrf": {
+        "ranked_record_ids_top5": [
+          "756649ae-644f-54f6-8f7b-f26dec762213",
+          "96a07e6d-80eb-5760-b7ad-6383cc57dca0",
+          "8d6287ce-b7f5-5142-9600-24b27f81f6e6",
+          "d921e559-c6e5-504c-8f20-2c10ea53c2d2",
+          "dbc28e40-adb8-5a55-bc65-504f8816664b"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 25.52
+      },
+      "hybrid_rrf_rerank": {
+        "ranked_record_ids_top5": [
+          "756649ae-644f-54f6-8f7b-f26dec762213",
+          "96a07e6d-80eb-5760-b7ad-6383cc57dca0",
+          "d921e559-c6e5-504c-8f20-2c10ea53c2d2",
+          "dbc28e40-adb8-5a55-bc65-504f8816664b",
+          "426f8d5c-a417-5025-b8d8-3d4f9946c117"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 233.94,
+        "rerank_ms": 206.56
+      }
+    },
+    {
+      "id": "EV-CS-01",
+      "category": "cross_source",
+      "dense_only": {
+        "ranked_record_ids_top5": [
+          "2ad890a5-0a51-5cbd-b12b-7bbf8d1689ce",
+          "878392e1-c5b1-5555-b3d7-c5f990c3ca41",
+          "4dce39e2-1826-50c1-8120-2dda83c5ae86",
+          "426f8d5c-a417-5025-b8d8-3d4f9946c117",
+          "7d4414d4-8070-5e9a-a096-0cdeb43cc6eb"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.6,
+        "mrr": 1.0,
+        "ndcg_at_5": 0.8529,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 18.67
+      },
+      "lexical_only": {
+        "ranked_record_ids_top5": [
+          "4dce39e2-1826-50c1-8120-2dda83c5ae86",
+          "7d4414d4-8070-5e9a-a096-0cdeb43cc6eb",
+          "878392e1-c5b1-5555-b3d7-c5f990c3ca41",
+          "2ad890a5-0a51-5cbd-b12b-7bbf8d1689ce",
+          "8d6287ce-b7f5-5142-9600-24b27f81f6e6"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 0.6667,
+        "precision_at_5": 0.4,
+        "mrr": 0.5,
+        "ndcg_at_5": 0.4982,
+        "required_group_coverage_at_5": 0.6667,
+        "complete_group_hit": false,
+        "latency_ms": 12.3
+      },
+      "hybrid_rrf": {
+        "ranked_record_ids_top5": [
+          "4dce39e2-1826-50c1-8120-2dda83c5ae86",
+          "878392e1-c5b1-5555-b3d7-c5f990c3ca41",
+          "2ad890a5-0a51-5cbd-b12b-7bbf8d1689ce",
+          "7d4414d4-8070-5e9a-a096-0cdeb43cc6eb",
+          "426f8d5c-a417-5025-b8d8-3d4f9946c117"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.6,
+        "mrr": 0.3333,
+        "ndcg_at_5": 0.6183,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 31.17
+      },
+      "hybrid_rrf_rerank": {
+        "ranked_record_ids_top5": [
+          "2ad890a5-0a51-5cbd-b12b-7bbf8d1689ce",
+          "4dce39e2-1826-50c1-8120-2dda83c5ae86",
+          "878392e1-c5b1-5555-b3d7-c5f990c3ca41",
+          "8d6287ce-b7f5-5142-9600-24b27f81f6e6",
+          "426f8d5c-a417-5025-b8d8-3d4f9946c117"
+        ],
+        "candidate_recall_at_20": 0.6667,
+        "recall_at_5": 0.6667,
+        "precision_at_5": 0.4,
+        "mrr": 1.0,
+        "ndcg_at_5": 0.6508,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 332.65,
+        "rerank_ms": 295.97
+      }
+    },
+    {
+      "id": "EV-CS-02",
+      "category": "cross_source",
+      "dense_only": {
+        "ranked_record_ids_top5": [
+          "2ad890a5-0a51-5cbd-b12b-7bbf8d1689ce",
+          "8d6287ce-b7f5-5142-9600-24b27f81f6e6",
+          "dbc28e40-adb8-5a55-bc65-504f8816664b",
+          "4dce39e2-1826-50c1-8120-2dda83c5ae86",
+          "878392e1-c5b1-5555-b3d7-c5f990c3ca41"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 0.6667,
+        "precision_at_5": 0.4,
+        "mrr": 1.0,
+        "ndcg_at_5": 0.7654,
+        "required_group_coverage_at_5": 0.5,
+        "complete_group_hit": false,
+        "latency_ms": 22.3
+      },
+      "lexical_only": {
+        "ranked_record_ids_top5": [
+          "2ad890a5-0a51-5cbd-b12b-7bbf8d1689ce",
+          "878392e1-c5b1-5555-b3d7-c5f990c3ca41",
+          "4dce39e2-1826-50c1-8120-2dda83c5ae86",
+          "b370d72a-303b-54f8-9df1-9b821a51ffa9",
+          "6c8e8918-503f-5b63-97d5-8847932ff2a4"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 0.6667,
+        "precision_at_5": 0.4,
+        "mrr": 1.0,
+        "ndcg_at_5": 0.6714,
+        "required_group_coverage_at_5": 0.5,
+        "complete_group_hit": false,
+        "latency_ms": 15.11
+      },
+      "hybrid_rrf": {
+        "ranked_record_ids_top5": [
+          "2ad890a5-0a51-5cbd-b12b-7bbf8d1689ce",
+          "878392e1-c5b1-5555-b3d7-c5f990c3ca41",
+          "4dce39e2-1826-50c1-8120-2dda83c5ae86",
+          "8d6287ce-b7f5-5142-9600-24b27f81f6e6",
+          "dbc28e40-adb8-5a55-bc65-504f8816664b"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 0.6667,
+        "precision_at_5": 0.4,
+        "mrr": 1.0,
+        "ndcg_at_5": 0.6714,
+        "required_group_coverage_at_5": 0.5,
+        "complete_group_hit": false,
+        "latency_ms": 37.66
+      },
+      "hybrid_rrf_rerank": {
+        "ranked_record_ids_top5": [
+          "2ad890a5-0a51-5cbd-b12b-7bbf8d1689ce",
+          "b370d72a-303b-54f8-9df1-9b821a51ffa9",
+          "dbc28e40-adb8-5a55-bc65-504f8816664b",
+          "4dce39e2-1826-50c1-8120-2dda83c5ae86",
+          "878392e1-c5b1-5555-b3d7-c5f990c3ca41"
+        ],
+        "candidate_recall_at_20": 0.6667,
+        "recall_at_5": 0.6667,
+        "precision_at_5": 0.4,
+        "mrr": 1.0,
+        "ndcg_at_5": 0.7654,
+        "required_group_coverage_at_5": 0.5,
+        "complete_group_hit": false,
+        "latency_ms": 356.98,
+        "rerank_ms": 314.65
+      }
+    },
+    {
+      "id": "EV-CS-03",
+      "category": "cross_source",
+      "dense_only": {
+        "ranked_record_ids_top5": [
+          "878392e1-c5b1-5555-b3d7-c5f990c3ca41",
+          "6c8e8918-503f-5b63-97d5-8847932ff2a4",
+          "2ad890a5-0a51-5cbd-b12b-7bbf8d1689ce",
+          "4dce39e2-1826-50c1-8120-2dda83c5ae86",
+          "2545cdc6-42b8-5845-bb25-fe3eab191578"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 0.6667,
+        "precision_at_5": 0.4,
+        "mrr": 0.5,
+        "ndcg_at_5": 0.4776,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 25.71
+      },
+      "lexical_only": {
+        "ranked_record_ids_top5": [
+          "2545cdc6-42b8-5845-bb25-fe3eab191578",
+          "878392e1-c5b1-5555-b3d7-c5f990c3ca41",
+          "6c8e8918-503f-5b63-97d5-8847932ff2a4",
+          "b370d72a-303b-54f8-9df1-9b821a51ffa9",
+          "426f8d5c-a417-5025-b8d8-3d4f9946c117"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.6,
+        "mrr": 1.0,
+        "ndcg_at_5": 0.906,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 19.15
+      },
+      "hybrid_rrf": {
+        "ranked_record_ids_top5": [
+          "878392e1-c5b1-5555-b3d7-c5f990c3ca41",
+          "2545cdc6-42b8-5845-bb25-fe3eab191578",
+          "6c8e8918-503f-5b63-97d5-8847932ff2a4",
+          "b370d72a-303b-54f8-9df1-9b821a51ffa9",
+          "4dce39e2-1826-50c1-8120-2dda83c5ae86"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.6,
+        "mrr": 0.5,
+        "ndcg_at_5": 0.7328,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 45.07
+      },
+      "hybrid_rrf_rerank": {
+        "ranked_record_ids_top5": [
+          "2545cdc6-42b8-5845-bb25-fe3eab191578",
+          "878392e1-c5b1-5555-b3d7-c5f990c3ca41",
+          "b370d72a-303b-54f8-9df1-9b821a51ffa9",
+          "6c8e8918-503f-5b63-97d5-8847932ff2a4",
+          "4dce39e2-1826-50c1-8120-2dda83c5ae86"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.6,
+        "mrr": 1.0,
+        "ndcg_at_5": 0.906,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 384.93,
+        "rerank_ms": 333.77
+      }
+    },
+    {
+      "id": "EV-CS-04",
+      "category": "cross_source",
+      "dense_only": {
+        "ranked_record_ids_top5": [
+          "4dce39e2-1826-50c1-8120-2dda83c5ae86",
+          "7a764f78-8c64-552d-9713-7d0c3443000d",
+          "96a07e6d-80eb-5760-b7ad-6383cc57dca0",
+          "2ad890a5-0a51-5cbd-b12b-7bbf8d1689ce",
+          "878392e1-c5b1-5555-b3d7-c5f990c3ca41"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 0.6667,
+        "precision_at_5": 0.4,
+        "mrr": 0.5,
+        "ndcg_at_5": 0.5307,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 22.48
+      },
+      "lexical_only": {
+        "ranked_record_ids_top5": [
+          "7a764f78-8c64-552d-9713-7d0c3443000d",
+          "4dce39e2-1826-50c1-8120-2dda83c5ae86",
+          "878392e1-c5b1-5555-b3d7-c5f990c3ca41",
+          "2ad890a5-0a51-5cbd-b12b-7bbf8d1689ce",
+          "7d4414d4-8070-5e9a-a096-0cdeb43cc6eb"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 0.3333,
+        "precision_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 0.4693,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 14.13
+      },
+      "hybrid_rrf": {
+        "ranked_record_ids_top5": [
+          "7a764f78-8c64-552d-9713-7d0c3443000d",
+          "4dce39e2-1826-50c1-8120-2dda83c5ae86",
+          "878392e1-c5b1-5555-b3d7-c5f990c3ca41",
+          "2ad890a5-0a51-5cbd-b12b-7bbf8d1689ce",
+          "96a07e6d-80eb-5760-b7ad-6383cc57dca0"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 0.6667,
+        "precision_at_5": 0.4,
+        "mrr": 1.0,
+        "ndcg_at_5": 0.6508,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 36.83
+      },
+      "hybrid_rrf_rerank": {
+        "ranked_record_ids_top5": [
+          "7a764f78-8c64-552d-9713-7d0c3443000d",
+          "96a07e6d-80eb-5760-b7ad-6383cc57dca0",
+          "7d4414d4-8070-5e9a-a096-0cdeb43cc6eb",
+          "2ad890a5-0a51-5cbd-b12b-7bbf8d1689ce",
+          "4dce39e2-1826-50c1-8120-2dda83c5ae86"
+        ],
+        "candidate_recall_at_20": 0.6667,
+        "recall_at_5": 0.6667,
+        "precision_at_5": 0.4,
+        "mrr": 1.0,
+        "ndcg_at_5": 0.7654,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 375.25,
+        "rerank_ms": 332.08
+      }
+    },
+    {
+      "id": "EV-CS-05",
+      "category": "cross_source",
+      "dense_only": {
+        "ranked_record_ids_top5": [
+          "756649ae-644f-54f6-8f7b-f26dec762213",
+          "878392e1-c5b1-5555-b3d7-c5f990c3ca41",
+          "2ad890a5-0a51-5cbd-b12b-7bbf8d1689ce",
+          "426f8d5c-a417-5025-b8d8-3d4f9946c117",
+          "7d4414d4-8070-5e9a-a096-0cdeb43cc6eb"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 0.6667,
+        "precision_at_5": 0.4,
+        "mrr": 1.0,
+        "ndcg_at_5": 0.7654,
+        "required_group_coverage_at_5": 0.6667,
+        "complete_group_hit": false,
+        "latency_ms": 26.79
+      },
+      "lexical_only": {
+        "ranked_record_ids_top5": [
+          "6c8e8918-503f-5b63-97d5-8847932ff2a4",
+          "756649ae-644f-54f6-8f7b-f26dec762213",
+          "878392e1-c5b1-5555-b3d7-c5f990c3ca41",
+          "4dce39e2-1826-50c1-8120-2dda83c5ae86",
+          "b370d72a-303b-54f8-9df1-9b821a51ffa9"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.6,
+        "mrr": 0.5,
+        "ndcg_at_5": 0.7328,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 13.44
+      },
+      "hybrid_rrf": {
+        "ranked_record_ids_top5": [
+          "756649ae-644f-54f6-8f7b-f26dec762213",
+          "878392e1-c5b1-5555-b3d7-c5f990c3ca41",
+          "6c8e8918-503f-5b63-97d5-8847932ff2a4",
+          "7d4414d4-8070-5e9a-a096-0cdeb43cc6eb",
+          "426f8d5c-a417-5025-b8d8-3d4f9946c117"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 0.6667,
+        "precision_at_5": 0.4,
+        "mrr": 1.0,
+        "ndcg_at_5": 0.7654,
+        "required_group_coverage_at_5": 0.6667,
+        "complete_group_hit": false,
+        "latency_ms": 40.48
+      },
+      "hybrid_rrf_rerank": {
+        "ranked_record_ids_top5": [
+          "756649ae-644f-54f6-8f7b-f26dec762213",
+          "4dce39e2-1826-50c1-8120-2dda83c5ae86",
+          "878392e1-c5b1-5555-b3d7-c5f990c3ca41",
+          "6c8e8918-503f-5b63-97d5-8847932ff2a4"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.75,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 351.59,
+        "rerank_ms": 309.47
+      }
+    },
+    {
+      "id": "EV-TMP-01",
+      "category": "temporal_unanswerable_security",
+      "dense_only": {
+        "ranked_record_ids_top5": [
+          "8d6287ce-b7f5-5142-9600-24b27f81f6e6",
+          "d921e559-c6e5-504c-8f20-2c10ea53c2d2",
+          "dbc28e40-adb8-5a55-bc65-504f8816664b",
+          "2ad890a5-0a51-5cbd-b12b-7bbf8d1689ce",
+          "96a07e6d-80eb-5760-b7ad-6383cc57dca0"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 15.73
+      },
+      "lexical_only": {
+        "ranked_record_ids_top5": [
+          "2ad890a5-0a51-5cbd-b12b-7bbf8d1689ce",
+          "8d6287ce-b7f5-5142-9600-24b27f81f6e6",
+          "d921e559-c6e5-504c-8f20-2c10ea53c2d2",
+          "426f8d5c-a417-5025-b8d8-3d4f9946c117",
+          "252fe569-7c37-5ef2-b6f6-45a415e1bc9b"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.2,
+        "mrr": 0.5,
+        "ndcg_at_5": 0.6309,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 8.9
+      },
+      "hybrid_rrf": {
+        "ranked_record_ids_top5": [
+          "8d6287ce-b7f5-5142-9600-24b27f81f6e6",
+          "d921e559-c6e5-504c-8f20-2c10ea53c2d2",
+          "2ad890a5-0a51-5cbd-b12b-7bbf8d1689ce",
+          "dbc28e40-adb8-5a55-bc65-504f8816664b",
+          "426f8d5c-a417-5025-b8d8-3d4f9946c117"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.2,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 24.82
+      },
+      "hybrid_rrf_rerank": {
+        "ranked_record_ids_top5": [
+          "8d6287ce-b7f5-5142-9600-24b27f81f6e6",
+          "2ad890a5-0a51-5cbd-b12b-7bbf8d1689ce",
+          "d921e559-c6e5-504c-8f20-2c10ea53c2d2",
+          "dbc28e40-adb8-5a55-bc65-504f8816664b"
+        ],
+        "candidate_recall_at_20": 1.0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.25,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "required_group_coverage_at_5": 1.0,
+        "complete_group_hit": true,
+        "latency_ms": 236.89,
+        "rerank_ms": 209.32
+      }
+    }
+  ]
+}

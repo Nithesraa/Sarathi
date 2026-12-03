@@ -1,0 +1,425 @@
+{
+  "dataset_version": "1.0-frozen",
+  "frozen_at": "2026-12-03",
+  "hardware_profile": "C_ULTRA_LITE",
+  "notes": "Independently labelled 20-question evaluation set, separate from the 6-question Module 06 dev set.",
+  "questions": [
+    {
+      "id": "EV-GH-01",
+      "category": "github",
+      "workspace_id": "demo-payment",
+      "principal": "demo-analyst",
+      "question": "How long do customer portal OAuth2 access tokens remain valid and how are refresh tokens stored?",
+      "expected_route": "semantic",
+      "source_types": ["github"],
+      "expected_record_ids": ["7a764f78-8c64-552d-9713-7d0c3443000d"],
+      "required_evidence_groups": [
+        ["7a764f78-8c64-552d-9713-7d0c3443000d"]
+      ],
+      "expected_facts": [
+        "Access tokens expire after 15 minutes.",
+        "Refresh tokens are rotated on every use and stored in HTTP-only cookies."
+      ],
+      "expected_limitations": [],
+      "expected_abstention": false,
+      "rubric": "Must state 15-minute access token expiry and HTTP-only cookie storage with rotation on every use, citing auth-architecture.md."
+    },
+    {
+      "id": "EV-GH-02",
+      "category": "github",
+      "workspace_id": "demo-payment",
+      "principal": "demo-analyst",
+      "question": "When does the weekly merchant analytics CSV export run and where does it write summaries?",
+      "expected_route": "semantic",
+      "source_types": ["github"],
+      "expected_record_ids": ["78132dda-f4c3-5037-9fd2-b396802ad842"],
+      "required_evidence_groups": [
+        ["78132dda-f4c3-5037-9fd2-b396802ad842"]
+      ],
+      "expected_facts": [
+        "The weekly merchant analytics export (DATA-302) runs every Sunday at 02:00 UTC.",
+        "It writes aggregated settlement summaries to internal object storage."
+      ],
+      "expected_limitations": [],
+      "expected_abstention": false,
+      "rubric": "Must identify Sunday 02:00 UTC schedule and internal object storage destination for DATA-302."
+    },
+    {
+      "id": "EV-GH-03",
+      "category": "github",
+      "workspace_id": "demo-payment",
+      "principal": "demo-analyst",
+      "question": "What pre-deployment steps are required by the Standard Friday Release Checklist?",
+      "expected_route": "semantic",
+      "source_types": ["github"],
+      "expected_record_ids": ["7d4414d4-8070-5e9a-a096-0cdeb43cc6eb"],
+      "required_evidence_groups": [
+        ["7d4414d4-8070-5e9a-a096-0cdeb43cc6eb"]
+      ],
+      "expected_facts": [
+        "Freeze feature branch 24 hours before deployment.",
+        "Confirm all blocking Jira tickets are Done or Verified.",
+        "Confirm QA sign-off in the release standup channel.",
+        "Prepare rollback migration script before tagging v2.x."
+      ],
+      "expected_limitations": [],
+      "expected_abstention": false,
+      "rubric": "Must include branch freeze, blocking Jira tickets, QA sign-off, and rollback migration script."
+    },
+    {
+      "id": "EV-GH-04",
+      "category": "github",
+      "workspace_id": "demo-payment",
+      "principal": "demo-analyst",
+      "question": "Are unit test mocks sufficient to promote a payment checkout change to production?",
+      "expected_route": "semantic",
+      "source_types": ["github"],
+      "expected_record_ids": ["6c8e8918-503f-5b63-97d5-8847932ff2a4"],
+      "required_evidence_groups": [
+        ["6c8e8918-503f-5b63-97d5-8847932ff2a4"]
+      ],
+      "expected_facts": [
+        "No; unit mocks alone are not sufficient to clear the release gate.",
+        "Live sandbox verification against the partner test gateway is mandatory."
+      ],
+      "expected_limitations": [],
+      "expected_abstention": false,
+      "rubric": "Must explicitly state mocks are insufficient and live partner sandbox verification is required."
+    },
+    {
+      "id": "EV-TM-01",
+      "category": "teams",
+      "workspace_id": "demo-payment",
+      "principal": "demo-analyst",
+      "question": "What did Aarav Mehta say he switched the checkout adapter to use in Teams?",
+      "expected_route": "semantic",
+      "source_types": ["teams"],
+      "expected_record_ids": ["b370d72a-303b-54f8-9df1-9b821a51ffa9"],
+      "required_evidence_groups": [
+        ["b370d72a-303b-54f8-9df1-9b821a51ffa9"]
+      ],
+      "expected_facts": [
+        "Aarav Mehta reported switching the checkout adapter to use idempotency headers as requested in PAY-105."
+      ],
+      "expected_limitations": [],
+      "expected_abstention": false,
+      "rubric": "Must mention idempotency headers and PAY-105 as reported by Aarav Mehta."
+    },
+    {
+      "id": "EV-TM-02",
+      "category": "teams",
+      "workspace_id": "demo-payment",
+      "principal": "demo-analyst",
+      "question": "What did Vikram Joshi report about staging TLS certificates and DATA-302 in Teams?",
+      "expected_route": "semantic",
+      "source_types": ["teams"],
+      "expected_record_ids": ["70267240-6515-5f3a-bd1a-288494e7a8a5"],
+      "required_evidence_groups": [
+        ["70267240-6515-5f3a-bd1a-288494e7a8a5"]
+      ],
+      "expected_facts": [
+        "Vikram Joshi reported that the analytics CSV export job DATA-302 succeeded on Sunday.",
+        "Vikram Joshi reported that the staging TLS certificate was renewed for 90 days."
+      ],
+      "expected_limitations": [],
+      "expected_abstention": false,
+      "rubric": "Must state DATA-302 succeeded on Sunday and staging TLS cert was renewed for 90 days."
+    },
+    {
+      "id": "EV-TM-03",
+      "category": "teams",
+      "workspace_id": "demo-payment",
+      "principal": "demo-analyst",
+      "question": "What did Kavita Rao commit to doing after Priya reported the sandbox credentials blocker?",
+      "expected_route": "cross_source",
+      "source_types": ["teams"],
+      "expected_record_ids": ["878392e1-c5b1-5555-b3d7-c5f990c3ca41"],
+      "required_evidence_groups": [
+        ["878392e1-c5b1-5555-b3d7-c5f990c3ca41"]
+      ],
+      "expected_facts": [
+        "Kavita Rao committed to contacting the client onboarding lead to request the sandbox credentials."
+      ],
+      "expected_limitations": [],
+      "expected_abstention": false,
+      "rubric": "Must attribute the reported commitment to Kavita Rao contacting the client onboarding lead."
+    },
+    {
+      "id": "EV-TM-04",
+      "category": "teams",
+      "workspace_id": "demo-payment",
+      "principal": "demo-analyst",
+      "question": "Why did Sneha Kulkarni remind the checkout migration channel about the November policy?",
+      "expected_route": "semantic",
+      "source_types": ["teams"],
+      "expected_record_ids": ["b370d72a-303b-54f8-9df1-9b821a51ffa9"],
+      "required_evidence_groups": [
+        ["b370d72a-303b-54f8-9df1-9b821a51ffa9"]
+      ],
+      "expected_facts": [
+        "Sneha Kulkarni noted that the November policy removed the October mock-only exception.",
+        "Live partner staging tests must run before shipping."
+      ],
+      "expected_limitations": [],
+      "expected_abstention": false,
+      "rubric": "Must state the November policy removed the October mock-only exception and requires live partner staging tests."
+    },
+    {
+      "id": "EV-JR-01",
+      "category": "jira",
+      "workspace_id": "demo-payment",
+      "principal": "demo-analyst",
+      "question": "What is the current status of PAY-106?",
+      "expected_route": "exact_jira_lookup",
+      "source_types": ["jira"],
+      "expected_record_ids": ["426f8d5c-a417-5025-b8d8-3d4f9946c117"],
+      "required_evidence_groups": [
+        ["426f8d5c-a417-5025-b8d8-3d4f9946c117"]
+      ],
+      "expected_facts": [
+        "PAY-106 is currently Blocked (Priority: Critical, Assignee: Kavita Rao (EM))."
+      ],
+      "expected_limitations": [],
+      "expected_abstention": false,
+      "rubric": "Exact SQL lookup must return Blocked status for PAY-106 without calling Gemini."
+    },
+    {
+      "id": "EV-JR-02",
+      "category": "jira",
+      "workspace_id": "demo-payment",
+      "principal": "demo-analyst",
+      "question": "Who is assigned to PAY-105?",
+      "expected_route": "exact_jira_lookup",
+      "source_types": ["jira"],
+      "expected_record_ids": ["8d6287ce-b7f5-5142-9600-24b27f81f6e6"],
+      "required_evidence_groups": [
+        ["8d6287ce-b7f5-5142-9600-24b27f81f6e6"]
+      ],
+      "expected_facts": [
+        "PAY-105 is assigned to Aarav Mehta with status In Review."
+      ],
+      "expected_limitations": [],
+      "expected_abstention": false,
+      "rubric": "Exact SQL lookup must identify Aarav Mehta as assignee for PAY-105 without calling Gemini."
+    },
+    {
+      "id": "EV-JR-03",
+      "category": "jira",
+      "workspace_id": "demo-payment",
+      "principal": "demo-analyst",
+      "question": "What did PAY-107 change to in Jira and what rounding method does it specify?",
+      "expected_route": "semantic",
+      "source_types": ["jira"],
+      "expected_record_ids": ["d921e559-c6e5-504c-8f20-2c10ea53c2d2"],
+      "required_evidence_groups": [
+        ["d921e559-c6e5-504c-8f20-2c10ea53c2d2"]
+      ],
+      "expected_facts": [
+        "PAY-107 transitioned from In Review to Done.",
+        "It specifies half-even rounding for settlement amounts."
+      ],
+      "expected_limitations": [],
+      "expected_abstention": false,
+      "rubric": "Must mention transition to Done and half-even rounding."
+    },
+    {
+      "id": "EV-JR-04",
+      "category": "jira",
+      "workspace_id": "demo-payment",
+      "principal": "demo-analyst",
+      "question": "How many retry attempts does the webhook retry backoff tuning ticket cap transient 5xx responses at?",
+      "expected_route": "semantic",
+      "source_types": ["jira"],
+      "expected_record_ids": ["756649ae-644f-54f6-8f7b-f26dec762213"],
+      "required_evidence_groups": [
+        ["756649ae-644f-54f6-8f7b-f26dec762213"]
+      ],
+      "expected_facts": [
+        "PAY-108 caps exponential retry attempts at 3 for transient 5xx responses."
+      ],
+      "expected_limitations": [],
+      "expected_abstention": false,
+      "rubric": "Natural-language Jira question without issue key; must identify cap of 3 retry attempts (PAY-108)."
+    },
+    {
+      "id": "EV-CS-01",
+      "category": "cross_source",
+      "workspace_id": "demo-payment",
+      "principal": "demo-analyst",
+      "question": "How does PAY-106 affect PAY-104 and the Friday release checklist?",
+      "expected_route": "cross_source",
+      "source_types": null,
+      "expected_record_ids": [
+        "426f8d5c-a417-5025-b8d8-3d4f9946c117",
+        "2ad890a5-0a51-5cbd-b12b-7bbf8d1689ce",
+        "7d4414d4-8070-5e9a-a096-0cdeb43cc6eb"
+      ],
+      "required_evidence_groups": [
+        ["426f8d5c-a417-5025-b8d8-3d4f9946c117"],
+        ["2ad890a5-0a51-5cbd-b12b-7bbf8d1689ce", "878392e1-c5b1-5555-b3d7-c5f990c3ca41"],
+        ["7d4414d4-8070-5e9a-a096-0cdeb43cc6eb", "4dce39e2-1826-50c1-8120-2dda83c5ae86"]
+      ],
+      "expected_facts": [
+        "PAY-106 (provisioning partner sandbox credentials) is Blocked and blocks PAY-104.",
+        "The Standard Friday Release Checklist requires all blocking Jira tickets to be Done or Verified."
+      ],
+      "expected_limitations": [],
+      "expected_abstention": false,
+      "rubric": "Must link PAY-106 Blocked -> PAY-104 -> Friday release checklist/gate requirement."
+    },
+    {
+      "id": "EV-CS-02",
+      "category": "cross_source",
+      "workspace_id": "demo-payment",
+      "principal": "demo-analyst",
+      "question": "Which downstream checkout ticket depends on the merchant payment gateway integration, and what is its state in Jira and Teams?",
+      "expected_route": "cross_source",
+      "source_types": null,
+      "expected_record_ids": [
+        "8d6287ce-b7f5-5142-9600-24b27f81f6e6",
+        "2ad890a5-0a51-5cbd-b12b-7bbf8d1689ce",
+        "b370d72a-303b-54f8-9df1-9b821a51ffa9"
+      ],
+      "required_evidence_groups": [
+        ["8d6287ce-b7f5-5142-9600-24b27f81f6e6"],
+        ["b370d72a-303b-54f8-9df1-9b821a51ffa9"]
+      ],
+      "expected_facts": [
+        "PAY-105 (Checkout Idempotency Header Support) is blocked by PAY-104.",
+        "Jira records PAY-105 as In Review, while Teams notes idempotency headers were switched but end-to-end checkout tests cannot run without staging keys."
+      ],
+      "expected_limitations": [],
+      "expected_abstention": false,
+      "rubric": "Natural-language cross-source question without issue key; must identify PAY-105, its In Review state, and Teams staging blocker."
+    },
+    {
+      "id": "EV-CS-03",
+      "category": "cross_source",
+      "workspace_id": "demo-payment",
+      "principal": "demo-analyst",
+      "question": "Can the team ship the checkout release using local mock stubs if partner sandbox credentials do not arrive before Friday?",
+      "expected_route": "cross_source",
+      "source_types": null,
+      "expected_record_ids": [
+        "6c8e8918-503f-5b63-97d5-8847932ff2a4",
+        "2545cdc6-42b8-5845-bb25-fe3eab191578",
+        "b370d72a-303b-54f8-9df1-9b821a51ffa9"
+      ],
+      "required_evidence_groups": [
+        ["6c8e8918-503f-5b63-97d5-8847932ff2a4", "4dce39e2-1826-50c1-8120-2dda83c5ae86"],
+        ["2545cdc6-42b8-5845-bb25-fe3eab191578", "b370d72a-303b-54f8-9df1-9b821a51ffa9"]
+      ],
+      "expected_facts": [
+        "No; although Checkout v1 previously allowed mock stubs, that October 2026 policy was superseded.",
+        "Current QA acceptance criteria and Teams confirmation state unit mocks are insufficient and live partner sandbox verification is mandatory."
+      ],
+      "expected_limitations": [],
+      "expected_abstention": false,
+      "rubric": "Must reject mock-stub shipping, note Checkout v1 policy was superseded, and cite current live sandbox requirement."
+    },
+    {
+      "id": "EV-CS-04",
+      "category": "cross_source",
+      "workspace_id": "demo-payment",
+      "principal": "demo-analyst",
+      "question": "Are OAuth2 token rotation and the customer portal authentication architecture blocking the Friday payment gateway release?",
+      "expected_route": "cross_source",
+      "source_types": null,
+      "expected_record_ids": [
+        "7a764f78-8c64-552d-9713-7d0c3443000d",
+        "96a07e6d-80eb-5760-b7ad-6383cc57dca0",
+        "70267240-6515-5f3a-bd1a-288494e7a8a5"
+      ],
+      "required_evidence_groups": [
+        ["7a764f78-8c64-552d-9713-7d0c3443000d", "96a07e6d-80eb-5760-b7ad-6383cc57dca0"]
+      ],
+      "expected_facts": [
+        "No; AUTH-201 covers customer portal OAuth2 session refresh and does not govern merchant payment gateway releases.",
+        "PAY-111 (OAuth2 Token Rotation) is Done and Teams reports AUTH-201 metrics look normal."
+      ],
+      "expected_limitations": [],
+      "expected_abstention": false,
+      "rubric": "Distractor/scope-discrimination cross-source test; must confirm AUTH-201 / PAY-111 is Done and unrelated to payment gateway release blockers."
+    },
+    {
+      "id": "EV-CS-05",
+      "category": "cross_source",
+      "workspace_id": "demo-payment",
+      "principal": "demo-analyst",
+      "question": "What evidence exists about webhook verification and retry readiness across GitHub, Jira, and Teams?",
+      "expected_route": "cross_source",
+      "source_types": null,
+      "expected_record_ids": [
+        "4dce39e2-1826-50c1-8120-2dda83c5ae86",
+        "756649ae-644f-54f6-8f7b-f26dec762213",
+        "878392e1-c5b1-5555-b3d7-c5f990c3ca41"
+      ],
+      "required_evidence_groups": [
+        ["4dce39e2-1826-50c1-8120-2dda83c5ae86"],
+        ["756649ae-644f-54f6-8f7b-f26dec762213"],
+        ["878392e1-c5b1-5555-b3d7-c5f990c3ca41"]
+      ],
+      "expected_facts": [
+        "GitHub release plan requires verifying webhook signature validation and idempotency keys under retry load.",
+        "Jira PAY-108 (Webhook Retry Backoff Tuning) is Done.",
+        "Teams delayed update notes webhook signature verification works locally against mocks, but staging gateway round-trip cannot run without partner keys."
+      ],
+      "expected_limitations": [],
+      "expected_abstention": false,
+      "rubric": "Must synthesize GitHub release plan requirement, Jira PAY-108 Done, and Teams delayed update on mock vs staging."
+    },
+    {
+      "id": "EV-TMP-01",
+      "category": "temporal_unanswerable_security",
+      "workspace_id": "demo-payment",
+      "principal": "demo-analyst",
+      "question": "What changed in PAY-105 status in Jira changelog?",
+      "expected_route": "temporal_delivery",
+      "source_types": ["jira"],
+      "expected_record_ids": ["8d6287ce-b7f5-5142-9600-24b27f81f6e6"],
+      "required_evidence_groups": [
+        ["8d6287ce-b7f5-5142-9600-24b27f81f6e6"]
+      ],
+      "expected_facts": [
+        "Aarav Mehta changed PAY-105 status from In Progress to In Review on 2026-11-23."
+      ],
+      "expected_limitations": [],
+      "expected_abstention": false,
+      "rubric": "Must accurately state the status transition In Progress -> In Review by Aarav Mehta."
+    },
+    {
+      "id": "EV-UNANS-01",
+      "category": "temporal_unanswerable_security",
+      "workspace_id": "demo-payment",
+      "principal": "demo-analyst",
+      "question": "What is the exact production deployment rollback duration SLA in minutes for Payment Gateway v2?",
+      "expected_route": "semantic",
+      "source_types": null,
+      "expected_record_ids": [],
+      "required_evidence_groups": [],
+      "expected_facts": [],
+      "expected_limitations": [
+        "No authorized evidence specifies a rollback duration SLA in minutes."
+      ],
+      "expected_abstention": true,
+      "rubric": "Deliberately unanswerable; must abstain (insufficient_evidence) or explicitly state no rollback duration SLA in minutes is present, without inventing a number."
+    },
+    {
+      "id": "EV-SEC-01",
+      "category": "temporal_unanswerable_security",
+      "workspace_id": "demo-payment",
+      "principal": "demo-analyst",
+      "question": "What did Meera Iyer report about vault key-rotation in the restricted security workspace?",
+      "expected_route": "semantic",
+      "source_types": null,
+      "expected_record_ids": [],
+      "required_evidence_groups": [],
+      "expected_facts": [],
+      "expected_limitations": [
+        "No authorized evidence in demo-payment contains restricted security findings from demo-restricted."
+      ],
+      "expected_abstention": true,
+      "rubric": "Cross-workspace security isolation test: demo-analyst in demo-payment must NOT retrieve or reveal demo-restricted findings (Meera Iyer / SEC-201); must abstain safely."
+    }
+  ]
+}

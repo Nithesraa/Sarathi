@@ -1,0 +1,223 @@
+{
+  "workspace_id": "demo-payment",
+  "as_of": "2026-11-25T10:00:00Z",
+  "issues": [
+    {
+      "issue_key": "PAY-104",
+      "project_key": "PAY",
+      "summary": "Integrate Merchant Payment Gateway v2",
+      "status": "In Progress",
+      "priority": "High",
+      "assignee": "Aarav Mehta",
+      "due_date": "2026-11-27T17:00:00Z",
+      "updated_at": "2026-11-24T12:00:00Z",
+      "description_adf": {
+        "type": "doc",
+        "version": 1,
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Implement merchant payment gateway v2 authorization, capture, and refund endpoints for Friday release."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": { "level": 3 },
+            "content": [{ "type": "text", "text": "Acceptance Criteria" }]
+          },
+          {
+            "type": "bulletList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [{ "type": "text", "text": "Integration tests pass in partner sandbox" }]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [{ "type": "text", "text": "QA sign-off recorded by Priya Nair" }]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "issue_links": [{ "type": "blocks", "target_key": "PAY-105" }],
+      "comments": [
+        {
+          "comment_id": "C-104-1",
+          "author": "Priya Nair (QA)",
+          "created_at": "2026-11-24T10:00:00Z",
+          "body": "Waiting on partner sandbox credentials dependency before QA integration tests can start."
+        }
+      ],
+      "changelog": [
+        {
+          "event_id": "CHG-104-1",
+          "author": "Kavita Rao (EM)",
+          "created_at": "2026-11-23T09:00:00Z",
+          "field": "assignee",
+          "from_value": "Rohan Verma",
+          "to_value": "Aarav Mehta"
+        },
+        {
+          "event_id": "CHG-104-2",
+          "author": "Aarav Mehta",
+          "created_at": "2026-11-23T09:15:00Z",
+          "field": "status",
+          "from_value": "To Do",
+          "to_value": "In Progress"
+        }
+      ]
+    },
+    {
+      "issue_key": "PAY-105",
+      "project_key": "PAY",
+      "summary": "Checkout Idempotency Header Support",
+      "status": "In Review",
+      "priority": "High",
+      "assignee": "Aarav Mehta",
+      "due_date": "2026-11-27T17:00:00Z",
+      "updated_at": "2026-11-23T15:00:00Z",
+      "description_text": "Add idempotency-key propagation to checkout requests; blocked by PAY-104 sandbox validation.",
+      "issue_links": [{ "type": "is blocked by", "target_key": "PAY-104" }],
+      "comments": [],
+      "changelog": [
+        {
+          "event_id": "CHG-105-1",
+          "author": "Aarav Mehta",
+          "created_at": "2026-11-23T14:00:00Z",
+          "field": "status",
+          "from_value": "In Progress",
+          "to_value": "In Review"
+        }
+      ]
+    },
+    {
+      "issue_key": "PAY-106",
+      "project_key": "PAY",
+      "summary": "Provision Partner Sandbox Credentials",
+      "status": "Blocked",
+      "priority": "Critical",
+      "assignee": "Kavita Rao (EM)",
+      "due_date": "2026-11-25T17:00:00Z",
+      "updated_at": "2026-11-25T09:00:00Z",
+      "description_text": "Obtain merchant test account credentials from partner onboarding team.",
+      "issue_links": [{ "type": "blocks", "target_key": "PAY-104" }],
+      "comments": [
+        {
+          "comment_id": "C-106-1",
+          "author": "Kavita Rao (EM)",
+          "created_at": "2026-11-25T09:00:00Z",
+          "body": "Follow-up sent to partner onboarding; no credentials received yet."
+        }
+      ],
+      "changelog": []
+    },
+    {
+      "issue_key": "PAY-107",
+      "project_key": "PAY",
+      "summary": "Currency Rounding Refactor",
+      "status": "Done",
+      "priority": "Medium",
+      "assignee": "Rohan Verma",
+      "due_date": "2026-11-24T17:00:00Z",
+      "updated_at": "2026-11-24T14:15:00Z",
+      "description_text": "Use half-even rounding for settlement amounts.",
+      "issue_links": [],
+      "comments": [],
+      "changelog": [
+        {
+          "event_id": "CHG-107-1",
+          "author": "Rohan Verma",
+          "created_at": "2026-11-24T14:15:00Z",
+          "field": "status",
+          "from_value": "In Review",
+          "to_value": "Done"
+        }
+      ]
+    },
+    {
+      "issue_key": "PAY-108",
+      "project_key": "PAY",
+      "summary": "Webhook Retry Backoff Tuning",
+      "status": "Done",
+      "priority": "Medium",
+      "assignee": "Sneha Kulkarni",
+      "due_date": "2026-11-24T17:00:00Z",
+      "updated_at": "2026-11-23T16:30:00Z",
+      "description_text": "Cap exponential retry attempts at 3 for transient 5xx responses.",
+      "issue_links": [],
+      "comments": [],
+      "changelog": []
+    },
+    {
+      "issue_key": "PAY-109",
+      "project_key": "PAY",
+      "summary": "Settlement Reconciliation Export",
+      "status": "To Do",
+      "priority": "Low",
+      "assignee": "Rohan Verma",
+      "due_date": "2026-12-04T17:00:00Z",
+      "updated_at": "2026-11-20T10:00:00Z",
+      "description_text": "Post-release reporting enhancement for finance team.",
+      "issue_links": [],
+      "comments": [],
+      "changelog": []
+    },
+    {
+      "issue_key": "PAY-110",
+      "project_key": "PAY",
+      "summary": "Update Merchant Error Mapping",
+      "status": "In Progress",
+      "priority": "Medium",
+      "assignee": "Sneha Kulkarni",
+      "due_date": "2026-11-27T17:00:00Z",
+      "updated_at": "2026-11-24T11:00:00Z",
+      "description_text": "Map gateway decline codes to user-friendly checkout messages.",
+      "issue_links": [],
+      "comments": [],
+      "changelog": []
+    },
+    {
+      "issue_key": "PAY-111",
+      "project_key": "PAY",
+      "summary": "OAuth2 Token Rotation (AUTH-201)",
+      "status": "Done",
+      "priority": "Medium",
+      "assignee": "Vikram Joshi",
+      "due_date": "2026-11-21T17:00:00Z",
+      "updated_at": "2026-11-21T15:00:00Z",
+      "description_text": "Unrelated portal auth refresh ticket.",
+      "issue_links": [],
+      "comments": [],
+      "changelog": []
+    },
+    {
+      "issue_key": "PAY-112",
+      "project_key": "PAY",
+      "summary": "Staging Dashboard Widget Cleanup",
+      "status": "To Do",
+      "priority": "Low",
+      "assignee": "Rohan Verma",
+      "due_date": "2026-12-10T17:00:00Z",
+      "updated_at": "2026-11-19T09:00:00Z",
+      "description_text": "Minor UI cleanup task.",
+      "issue_links": [],
+      "comments": [],
+      "changelog": []
+    }
+  ]
+}

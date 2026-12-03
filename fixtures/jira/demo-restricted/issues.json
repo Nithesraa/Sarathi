@@ -1,0 +1,34 @@
+{
+  "workspace_id": "demo-restricted",
+  "as_of": "2026-11-25T10:00:00Z",
+  "issues": [
+    {
+      "issue_key": "PAY-104",
+      "project_key": "SEC",
+      "summary": "Restricted Security Audit — PAY-104 Key Rotation",
+      "status": "Blocked",
+      "priority": "Critical",
+      "assignee": "Meera Iyer (Sec)",
+      "due_date": "2026-11-28T17:00:00Z",
+      "updated_at": "2026-11-25T09:30:00Z",
+      "description_text": "Confidential security workspace issue sharing the PAY-104 key. Blocked pending vault key rotation.",
+      "issue_links": [{ "type": "relates to", "target_key": "SEC-201" }],
+      "comments": [],
+      "changelog": []
+    },
+    {
+      "issue_key": "SEC-201",
+      "project_key": "SEC",
+      "summary": "Rotate Legacy Vault HMAC Keys",
+      "status": "In Progress",
+      "priority": "Critical",
+      "assignee": "Vikram Joshi",
+      "due_date": "2026-11-28T17:00:00Z",
+      "updated_at": "2026-11-25T09:00:00Z",
+      "description_text": "Rotate HMAC signing keys in restricted security vault.",
+      "issue_links": [],
+      "comments": [],
+      "changelog": []
+    }
+  ]
+}

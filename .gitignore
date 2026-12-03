@@ -1,0 +1,38 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python / Conda
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+.conda/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+playwright-report/
+test-results/
+
+# Local databases, logs & model caches
+pgdata/
+*.log
+*.pid
+logs/
+models/
+huggingface/
+ollama/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
