@@ -30,6 +30,11 @@ _EXACT_JIRA_PILOT_RE = re.compile(
 _CANONICAL_SUGGESTED_QUESTIONS = {
     "why is pay-104's friday release at risk even though jira says in progress?",
     "what are the qa acceptance conditions in the release policy?",
+    "what are the qa acceptance criteria for pay-104?",
+    "what steps are required by the standard friday release checklist?",
+    "what is the payment gateway v2 release plan?",
+    "how does authentication and token refresh work in the architecture doc?",
+    "why was the legacy checkout v1 policy superseded and what are its limitations?",
     "what did aarav commit to in teams and what blocker did priya report?",
     "what changed in pay-104 assignee and status?",
     "what is the current status of pay-104?",
