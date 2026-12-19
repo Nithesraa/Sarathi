@@ -175,6 +175,90 @@ class QueryJobManager:
                 )
 
 
+def _render_exact_deployment_response(
+    session: Session,
+    *,
+    query_id: str,
+    workspace_id: str,
+    scope_keys: tuple[str, ...],
+    retrieval: RetrievalResult,
+    include_debug: bool,
+    timings_ms: dict[str, float],
+) -> QueryResponseOut:
+    """Render grounded response for exact deployment SQL lookups without calling Gemini."""
+    if not retrieval.deployment_lookups:
+        return QueryResponseOut(
+            query_id=query_id,
+            status="answered",
+            route=retrieval.route,
+            claims=[
+                ClaimItem(
+                    kind="fact",
+                    text="Deployment status: Unverified (no authorized deployment records found).",
+                    evidence_ids=[],
+                )
+            ],
+            limitations=["No deployment records found for this repository/workspace."],
+            freshness={"mode": "fixture", "as_of": datetime.now(UTC).isoformat()},
+            generation={"provider": "sql_exact_lookup", "model": "none"},
+            timings_ms=timings_ms,
+            diagnostics=asdict(retrieval.diagnostics) if include_debug else None,
+        )
+
+    claims: list[ClaimItem] = []
+    citations: list[CitationOut] = []
+    for idx, dep in enumerate(retrieval.deployment_lookups, start=1):
+        eid = f"E{idx}"
+        rec = session.get(SourceRecord, dep.record_id)
+        if rec is None or rec.current_revision_id is None or rec.is_deleted:
+            continue
+        desc_part = f" ({dep.description})" if dep.description else ""
+        claims.append(
+            ClaimItem(
+                kind="fact",
+                text=(
+                    f"Simulated {dep.environment} deployment for {dep.repository} "
+                    f"@ {dep.sha[:8]}: {dep.current_status}{desc_part} "
+                    f"(updated {dep.updated_at.isoformat()})."
+                ),
+                evidence_ids=[eid],
+            )
+        )
+        citations.append(
+            CitationOut(
+                id=eid,
+                source_type="github",
+                record_id=str(rec.id),
+                revision_id=str(rec.current_revision_id),
+                title=rec.title,
+                excerpt=(
+                    f"{dep.environment}: {dep.current_status} @ {dep.sha[:8]}{desc_part}"
+                ),
+                evidence_ref=f"{dep.repository}#{dep.environment}@{dep.sha[:8]}",
+                source_locator={
+                    "record_subtype": "github_deployment",
+                    "repository": dep.repository,
+                    "environment": dep.environment,
+                    "sha": dep.sha,
+                    "current_status": dep.current_status,
+                    "source_url": dep.source_url,
+                },
+            )
+        )
+
+    return QueryResponseOut(
+        query_id=query_id,
+        status="answered",
+        route=retrieval.route,
+        claims=claims,
+        citations=citations,
+        freshness={"mode": "fixture", "as_of": datetime.now(UTC).isoformat()},
+        generation={"provider": "sql_exact_lookup", "model": "none"},
+        timings_ms=timings_ms,
+        diagnostics=asdict(retrieval.diagnostics) if include_debug else None,
+    )
+
+
 def _render_exact_jira_response(
     session: Session,
     *,
@@ -379,15 +463,26 @@ def execute_rag_query(
             if retrieval.diagnostics.bypassed_retrieval:
                 timings = dict(retrieval.diagnostics.timings_ms)
                 timings["total_ms"] = round((time.perf_counter() - t_total) * 1000, 2)
-                resp = _render_exact_jira_response(
-                    session,
-                    query_id=qid,
-                    workspace_id=workspace_id,
-                    scope_keys=scope_keys,
-                    retrieval=retrieval,
-                    include_debug=include_debug,
-                    timings_ms=timings,
-                )
+                if retrieval.route == "exact_deployment_lookup":
+                    resp = _render_exact_deployment_response(
+                        session,
+                        query_id=qid,
+                        workspace_id=workspace_id,
+                        scope_keys=scope_keys,
+                        retrieval=retrieval,
+                        include_debug=include_debug,
+                        timings_ms=timings,
+                    )
+                else:
+                    resp = _render_exact_jira_response(
+                        session,
+                        query_id=qid,
+                        workspace_id=workspace_id,
+                        scope_keys=scope_keys,
+                        retrieval=retrieval,
+                        include_debug=include_debug,
+                        timings_ms=timings,
+                    )
                 return resp, None
 
             # Episode enrichment for temporal / cross_source routes

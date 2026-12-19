@@ -426,6 +426,7 @@ export function fetchChunks(
   params: {
     workspaceId: string;
     sourceType?: SourceType | "";
+    chunkType?: string;
     issueKey?: string;
     projectKey?: string;
     includeParents?: boolean;
@@ -435,6 +436,7 @@ export function fetchChunks(
 ): Promise<ChunkListOut> {
   const qs = new URLSearchParams({ workspace_id: params.workspaceId });
   if (params.sourceType) qs.set("source_type", params.sourceType);
+  if (params.chunkType?.trim()) qs.set("chunk_type", params.chunkType.trim());
   if (params.issueKey?.trim()) qs.set("issue_key", params.issueKey.trim());
   if (params.projectKey?.trim()) qs.set("project_key", params.projectKey.trim());
   if (params.includeParents) qs.set("include_parents", "true");

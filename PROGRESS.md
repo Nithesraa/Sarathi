@@ -45,6 +45,14 @@
 | 19B | RAG performance and retrieval optimization | `APPROVED (LOCAL)` | [module-19b.md](./docs/test-reports/module-19b.md) | `GREEN SIGNAL MODULE 19B (CONDITIONAL)` (2026-12-16) |
 | 19C | Production security and comprehensive evaluation | `APPROVED (LOCAL)` | [module-19c.md](./docs/test-reports/module-19c.md) | `GREEN SIGNAL MODULE 19C (LOCAL)` (2026-12-16) |
 | 20 | Production deployment preparation and company handover | `INDEPENDENT DEVELOPMENT COMPLETE — COMPANY INTEGRATION AND PRODUCTION ACCEPTANCE PENDING` | [module-20.md](./docs/test-reports/module-20.md) | `GREEN SIGNAL MODULE 20 (LOCAL)` (2026-12-16) |
+| 21 | Activity & multimodal extension architecture and preflight | `APPROVED` | [module-21.md](./docs/test-reports/module-21.md) | `GREEN SIGNAL MODULE 21` (2026-12-18) |
+| 22 | GitHub delivery activity tracking | `APPROVED (LOCAL) — LIVE ACTIVITY VERIFICATION PENDING` | [module-22.md](./docs/test-reports/module-22.md) | `GREEN SIGNAL MODULE 22 (LOCAL)` (2026-12-18) |
+| 23 | Jira client comments and attachment ingestion | `APPROVED (LOCAL)` | [module-23.md](./docs/test-reports/module-23.md) | `GREEN SIGNAL MODULE 23 (LOCAL)` — `67 passed` (`test_jira_comments_and_attachments.py`: `3 passed`, same-workspace ACL verified) |
+| 24 | Local document extraction and OCR | `APPROVED (LOCAL)` | [module-24.md](./docs/test-reports/module-24.md) | `GREEN SIGNAL MODULE 24 (LOCAL)` — `70 passed` (`test_document_extraction_and_ocr.py`: `3 passed`) |
+| 25 | Complete RAG and evidence integration | `APPROVED (LOCAL)` | [module-25.md](./docs/test-reports/module-25.md) | `GREEN SIGNAL MODULE 25 (LOCAL)` — `71 passed` backend, `13 passed` teams-bot, `4 passed` frontend |
+| 26A | Evaluation and security (GitHub activity + multimodal) | `APPROVED (LOCAL)` | [module-26a.md](./docs/test-reports/module-26a.md) | `GREEN SIGNAL MODULE 26A (LOCAL)` — 50-q `Recall@5=0.9211`, Safety `4/4` + `4/4` + `4/4`, `expanded_eval_60` `Recall@5=1.0` |
+| 26B | Live synthetic source verification | `APPROVED` | [module-26b.md](./docs/test-reports/module-26b.md) | `GREEN SIGNAL MODULE 26B` — Live GH+Jira verified, SQL deployment lookup, 7/7 OCR/extraction, `71` backend + `13` bot + `4` frontend |
+| 26C | Final manager demonstration & handover | `APPROVED` | [module-26c.md](./docs/test-reports/module-26c.md) | `GREEN SIGNAL MODULE 26C` (2026-12-19) — Independent development & live synthetic acceptance complete; `72` backend (`sarathi_test`), `13` bot, `4` frontend; 5 services running |
 
 ## Manager & Pilot Environment Notes (2026-12-10)
 

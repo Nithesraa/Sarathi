@@ -1,0 +1,138 @@
+{
+  "repository": "Nithesraa/sarathi-payment-demo",
+  "branch": "main",
+  "is_synthetic": true,
+  "commits": [
+    {
+      "sha": "c1a2b3d4e5f60001112223334445556667778881",
+      "branch": "main",
+      "author": "Aarav Mehta",
+      "message": "PAY-104: Implement payment gateway v2 retry and circuit breaker",
+      "changed_files": ["src/gateway/client.py", "tests/test_gateway_retry.py"],
+      "issue_keys": ["PAY-104"],
+      "source_url": "https://github.com/Nithesraa/sarathi-payment-demo/commit/c1a2b3d4e5f60001112223334445556667778881",
+      "committed_at": "2026-11-24T10:15:00Z"
+    },
+    {
+      "sha": "e5f6a7b8c9d00001112223334445556667778882",
+      "branch": "main",
+      "author": "Rohan Kulkarni",
+      "message": "PAY-105: Draft checkout idempotency header middleware",
+      "changed_files": ["src/checkout/idempotency.py"],
+      "issue_keys": ["PAY-105"],
+      "source_url": "https://github.com/Nithesraa/sarathi-payment-demo/commit/e5f6a7b8c9d00001112223334445556667778882",
+      "committed_at": "2026-11-25T14:30:00Z"
+    }
+  ],
+  "pull_requests": [
+    {
+      "pr_number": 42,
+      "title": "PAY-104: Payment Gateway v2 Retry & Timeout Handling",
+      "state": "closed",
+      "merged": true,
+      "review_status": "approved",
+      "head_sha": "c1a2b3d4e5f60001112223334445556667778881",
+      "merge_commit_sha": "c1a2b3d4e5f60001112223334445556667778881",
+      "base_branch": "main",
+      "author": "Aarav Mehta",
+      "changed_files": ["src/gateway/client.py", "tests/test_gateway_retry.py"],
+      "issue_keys": ["PAY-104"],
+      "source_url": "https://github.com/Nithesraa/sarathi-payment-demo/pull/42",
+      "updated_at": "2026-11-24T11:00:00Z"
+    },
+    {
+      "pr_number": 43,
+      "title": "PAY-105: Add Idempotency-Key Header Validation",
+      "state": "open",
+      "merged": false,
+      "review_status": "changes_requested",
+      "head_sha": "e5f6a7b8c9d00001112223334445556667778882",
+      "merge_commit_sha": null,
+      "base_branch": "main",
+      "author": "Rohan Kulkarni",
+      "changed_files": ["src/checkout/idempotency.py"],
+      "issue_keys": ["PAY-105"],
+      "source_url": "https://github.com/Nithesraa/sarathi-payment-demo/pull/43",
+      "updated_at": "2026-11-25T16:00:00Z"
+    }
+  ],
+  "workflow_runs": [
+    {
+      "run_id": "wf-9001",
+      "workflow_name": "CI Build & Unit Tests",
+      "head_branch": "main",
+      "head_sha": "c1a2b3d4e5f60001112223334445556667778881",
+      "status": "completed",
+      "conclusion": "success",
+      "source_url": "https://github.com/Nithesraa/sarathi-payment-demo/actions/runs/9001",
+      "updated_at": "2026-11-24T11:05:00Z"
+    },
+    {
+      "run_id": "wf-9002",
+      "workflow_name": "Sandbox Integration Gate",
+      "head_branch": "main",
+      "head_sha": "c1a2b3d4e5f60001112223334445556667778881",
+      "status": "completed",
+      "conclusion": "failure",
+      "source_url": "https://github.com/Nithesraa/sarathi-payment-demo/actions/runs/9002",
+      "updated_at": "2026-11-24T11:20:00Z"
+    }
+  ],
+  "check_runs": [
+    {
+      "check_id": "chk-7001",
+      "name": "pytest-unit",
+      "head_sha": "c1a2b3d4e5f60001112223334445556667778881",
+      "status": "completed",
+      "conclusion": "success",
+      "source_url": "https://github.com/Nithesraa/sarathi-payment-demo/runs/7001",
+      "completed_at": "2026-11-24T11:04:00Z"
+    },
+    {
+      "check_id": "chk-7002",
+      "name": "sandbox-e2e",
+      "head_sha": "c1a2b3d4e5f60001112223334445556667778881",
+      "status": "completed",
+      "conclusion": "failure",
+      "source_url": "https://github.com/Nithesraa/sarathi-payment-demo/runs/7002",
+      "completed_at": "2026-11-24T11:19:00Z"
+    }
+  ],
+  "deployments": [
+    {
+      "deployment_id": "dep-5001",
+      "environment": "staging",
+      "sha": "c1a2b3d4e5f60001112223334445556667778881",
+      "creator": "release-bot",
+      "source_url": "https://github.com/Nithesraa/sarathi-payment-demo/deployments/staging",
+      "updated_at": "2026-11-24T12:00:00Z",
+      "statuses": [
+        {"state": "queued", "description": "Queued for staging", "created_at": "2026-11-24T11:50:00Z"},
+        {"state": "in_progress", "description": "Deploying to staging", "created_at": "2026-11-24T11:55:00Z"},
+        {"state": "success", "description": "Staging smoke check passed", "created_at": "2026-11-24T12:00:00Z"}
+      ]
+    },
+    {
+      "deployment_id": "dep-5002",
+      "environment": "production",
+      "sha": "c1a2b3d4e5f60001112223334445556667778881",
+      "creator": "release-bot",
+      "source_url": "https://github.com/Nithesraa/sarathi-payment-demo/deployments/production",
+      "updated_at": "2026-11-25T09:15:00Z",
+      "statuses": [
+        {"state": "pending", "description": "Awaiting production approval", "created_at": "2026-11-25T09:00:00Z"},
+        {"state": "in_progress", "description": "Deploying to production", "created_at": "2026-11-25T09:05:00Z"},
+        {"state": "failure", "description": "Rolled back: missing partner sandbox credential sign-off", "created_at": "2026-11-25T09:15:00Z"}
+      ]
+    },
+    {
+      "deployment_id": "dep-5003",
+      "environment": "production",
+      "sha": "e5f6a7b8c9d00001112223334445556667778882",
+      "creator": "release-bot",
+      "source_url": "https://github.com/Nithesraa/sarathi-payment-demo/deployments/production",
+      "updated_at": "2026-11-25T16:10:00Z",
+      "statuses": []
+    }
+  ]
+}

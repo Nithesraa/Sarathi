@@ -13,35 +13,43 @@
 
 ### Demo A — React Dashboard & Connected Sources (2 min)
 1. Open http://127.0.0.1:5173 and click **Delivery Analyst**.
-2. On **Overview**, highlight: live GitHub (`7` docs), live Jira (`9` issues), synthetic Teams (`3` conversations), ready chunks/embeddings (`BAAI/bge-small-en-v1.5`, 384d), and delivery episodes.
+2. On **Overview**, highlight: live GitHub (`7` docs, `11` commits, `1` PR, `2` commit statuses, `2` simulated deployments), live Jira (`9` issues, `2` comments, `7/7` extracted attachments), synthetic Teams (`3` conversations), ready chunks/embeddings (`BAAI/bge-small-en-v1.5`, 384d), and delivery episodes.
 3. Click **Data Sources** to show connected sources, last sync timestamps, and scheduled sync status (`SYNC_SCHEDULER_ENABLED=false` until authorized).
 4. Click **Delivery Episodes** to show pre-built cross-source risk summaries.
 
-### Demo B — Exact Jira Lookup (Zero LLM Calls) (2 min)
+### Demo B — GitHub Activity & Simulated Deployment Status (2 min)
 1. Go to **Ask Sarathi**.
 2. Ask:
-   > `What is the current status of PAY-1?`
-3. **Highlight:** Instant deterministic SQL lookup (`exact_jira` route), zero Gemini/LLM calls, real Jira citation (`PAY-1`).
+   - `What changes were committed for PAY-104?`
+   - `Has PAY-104 been deployed to production?`
+   - `What is the staging deployment status of PAY-104?`
+3. **Highlight:** Exact commit SHA, PR `#1`, staging simulated success vs. production simulated failure (explicitly labelled as simulated pilot evidence), and original GitHub URLs in the Evidence Drawer.
 
-### Demo C — Cross-Source Intelligence (3 min)
+### Demo C — Jira Client Comments & Multimodal Attachment OCR (2 min)
 1. In **Ask Sarathi**, ask:
-   > `Why is PAY-104's Friday release at risk even though Jira says In Progress?`
-2. **Highlight:** Correlates GitHub release policy + Jira status/dependencies + Teams standup blocker (`missing sandbox credentials`). Click **View evidence** to open the Evidence Drawer and verify citations (`[E1]..[En]`).
+   - `What feedback did the client provide for PAY-104?`
+   - `What error is shown in checkout-timeout-error.png attached to PAY-104?`
+   - `What requirements are mentioned in merchant-requirements.pdf?`
+   - `What feedback is documented in client-feedback.docx?`
+2. **Highlight:** OCR-extracted error text from `checkout-timeout-error.png`, PDF page-pinned requirements, DOCX feedback, and Evidence Drawer metadata (`filename`, `page_number`, `extraction_method`, `ocr_confidence`, Jira URL).
 
-### Demo D — Dependency & Blocker Analysis (2 min)
+### Demo D — Cross-Source Release Risk & Readiness (2 min)
 1. In **Ask Sarathi**, ask:
-   > `Which Jira ticket blocks PAY-104 and how does that affect QA acceptance?`
-2. **Highlight:** Bidirectional `EntityLink` dependency retrieval (`PAY-106` -> `PAY-104` -> QA acceptance criteria).
+   - `Why is PAY-104's Friday release at risk?`
+   - `Is PAY-104 ready for production release?`
+2. **Highlight:** Correlates GitHub release policy + simulated production deployment failure + Jira comments/attachments/dependencies + Teams blocker.
 
-### Demo E — Insufficient Evidence & Safe Abstention (1 min)
-1. In **Ask Sarathi**, ask:
-   > `Who approved the production release for PAY-104?`
-2. **Highlight:** Returns `insufficient_evidence` instead of hallucinating an approver.
+### Demo E — Exact Jira Lookup & Safe Abstention (1 min)
+1. Ask `What is the current status of PAY-1?` (instant SQL lookup, zero Gemini calls).
+2. Ask `Who approved the production release for PAY-104?` -> returns `insufficient_evidence` instead of hallucinating.
 
 ### Demo F — Microsoft Teams Chatbot via Agents Playground (2–3 min)
-1. Open http://localhost:56150 (note: this is Microsoft's local simulator, not the company Teams tenant).
-2. Send `@Sarathi What is the current status of PAY-104?` -> show Adaptive Card reply with Jira citation.
-3. Explain: once Entra app registration & Teams sideloading are approved, the exact same bot replies to `@Sarathi` in the PearlThoughts Teams channel.
+1. Open http://127.0.0.1:56150 (Microsoft's local simulator, not the company Teams tenant).
+2. Send:
+   - `Has PAY-104 been deployed to production?`
+   - `What error is shown in checkout-timeout-error.png attached to PAY-104?`
+   - `Is PAY-104 ready for production release?`
+3. **Highlight:** Adaptive Cards with citations, explicit simulated deployment/CI labels, attachment metadata, and original source links.
 
 ### Demo G — Security & Operational Readiness (2 min)
 - **Workspace Isolation & RLS:** PostgreSQL `ENABLE` + `FORCE ROW LEVEL SECURITY` (`sarathi_app` role); `6/6` cross-workspace queries blocked (`403`).

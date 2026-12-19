@@ -44,23 +44,29 @@ def enqueue_sync_job(
 
     if idempotency_key:
         existing = session.execute(
-            select(IndexJob).where(
+            select(IndexJob)
+            .where(
                 IndexJob.workspace_id == workspace_id,
                 IndexJob.idempotency_key == idempotency_key,
                 IndexJob.status.in_(("queued", "running", "retrying", "completed")),
             )
+            .order_by(IndexJob.created_at.desc())
+            .limit(1)
         ).scalar_one_or_none()
         if existing is not None:
             return existing, False
 
     if source_type is not None:
         overlapping = session.execute(
-            select(IndexJob).where(
+            select(IndexJob)
+            .where(
                 IndexJob.workspace_id == workspace_id,
                 IndexJob.source_type == source_type,
                 IndexJob.job_type == job_type,
                 IndexJob.status.in_(("queued", "running", "retrying")),
             )
+            .order_by(IndexJob.created_at.desc())
+            .limit(1)
         ).scalar_one_or_none()
         if overlapping is not None:
             return overlapping, False

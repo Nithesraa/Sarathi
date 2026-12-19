@@ -208,3 +208,190 @@ def chunk_jira_issue(
             )
 
     return results
+
+
+def chunk_jira_subrecord(
+    *,
+    workspace_id: str,
+    project_key: str,
+    record_id: uuid.UUID,
+    revision_id: uuid.UUID,
+    access_scope_key: str,
+    raw_payload: dict[str, Any],
+    normalized_text: str,
+    budgeter: DualTokenizerBudgeter,
+    is_synthetic: bool = False,
+    event_time: datetime | None = None,
+    target_tokens: int = 240,
+) -> list[ChunkCandidate]:
+    """Chunk Jira comment or extracted attachment sub-records preserving provenance & pages."""
+    subtype = str(raw_payload.get("record_subtype") or "")
+    issue_key = str(raw_payload.get("issue_key") or "UNKNOWN")
+    source_url = raw_payload.get("source_url") or raw_payload.get("content_url")
+
+    if subtype == "jira_comment":
+        cid = str(raw_payload.get("comment_id") or "")
+        author = str(raw_payload.get("author_name") or "Unknown")
+        role = str(raw_payload.get("author_role") or "commenter")
+        jsd_pub = raw_payload.get("jsd_public")
+        prefix = (
+            f"[Source: Jira Comment | Issue: {issue_key} | Comment: {cid} | "
+            f"Author: {author} ({role})]"
+        )
+        locator = {
+            "record_subtype": "jira_comment",
+            "issue_key": issue_key,
+            "comment_id": cid,
+            "author_name": author,
+            "author_role": role,
+            "jsd_public": jsd_pub,
+            "source_url": source_url,
+            "timestamp": raw_payload.get("updated_at") or raw_payload.get("created_at"),
+        }
+        parent = build_candidate(
+            workspace_id=workspace_id,
+            project_key=project_key,
+            source_type="jira",
+            record_id=record_id,
+            revision_id=revision_id,
+            parent_chunk_id=None,
+            chunk_type="comment_parent",
+            chunk_index=0,
+            technique="jira_comment_parent",
+            raw_text=normalized_text,
+            prefix=prefix,
+            source_locator=locator,
+            access_scope_key=access_scope_key,
+            budgeter=budgeter,
+            is_parent=True,
+            is_synthetic=is_synthetic,
+            event_time=event_time,
+            extra_entity_keys=(issue_key,),
+        )
+        out: list[ChunkCandidate] = [parent]
+        for idx, piece in enumerate(
+            recursive_token_split(
+                normalized_text,
+                prefix=prefix,
+                budgeter=budgeter,
+                target_tokens=target_tokens,
+                overlap_tokens=20,
+            ),
+            start=1,
+        ):
+            out.append(
+                build_candidate(
+                    workspace_id=workspace_id,
+                    project_key=project_key,
+                    source_type="jira",
+                    record_id=record_id,
+                    revision_id=revision_id,
+                    parent_chunk_id=parent.id,
+                    chunk_type="comment",
+                    chunk_index=idx,
+                    technique="jira_comment_chunk",
+                    raw_text=piece,
+                    prefix=prefix,
+                    source_locator=locator,
+                    access_scope_key=access_scope_key,
+                    budgeter=budgeter,
+                    is_parent=False,
+                    is_synthetic=is_synthetic,
+                    event_time=event_time,
+                    extra_entity_keys=(issue_key,),
+                )
+            )
+        return out
+
+    # jira_attachment_extracted
+    att_id = str(raw_payload.get("attachment_id") or "")
+    comment_id = raw_payload.get("comment_id")
+    filename = str(raw_payload.get("filename") or "attachment")
+    att_is_synthetic = bool(raw_payload.get("is_synthetic", False))
+    overall_method = str(raw_payload.get("extraction_method") or "native_text")
+    parent_prefix = (
+        f"[Source: Jira Attachment | Issue: {issue_key} | File: {filename} | "
+        f"Attachment: {att_id} | Method: {overall_method}]"
+    )
+    parent_locator = {
+        "record_subtype": "jira_attachment_extracted",
+        "issue_key": issue_key,
+        "comment_id": comment_id,
+        "attachment_id": att_id,
+        "filename": filename,
+        "extraction_method": overall_method,
+        "attachment_sha256": raw_payload.get("attachment_sha256"),
+        "source_url": source_url,
+    }
+    parent = build_candidate(
+        workspace_id=workspace_id,
+        project_key=project_key,
+        source_type="jira",
+        record_id=record_id,
+        revision_id=revision_id,
+        parent_chunk_id=None,
+        chunk_type="attachment_parent",
+        chunk_index=0,
+        technique="jira_attachment_parent",
+        raw_text=normalized_text,
+        prefix=parent_prefix,
+        source_locator=parent_locator,
+        access_scope_key=access_scope_key,
+        budgeter=budgeter,
+        is_parent=True,
+        is_synthetic=att_is_synthetic,
+        event_time=event_time,
+        extra_entity_keys=(issue_key,),
+    )
+    out = [parent]
+    child_idx = 0
+    for page in raw_payload.get("pages") or []:
+        page_num = int(page.get("page_number") or 1)
+        page_method = str(page.get("extraction_method") or overall_method)
+        conf = page.get("ocr_confidence")
+        uncertainty = round(max(0.0, 100.0 - float(conf)), 2) if conf is not None else None
+        page_text = str(page.get("text") or "").strip()
+        if not page_text:
+            continue
+        page_prefix = (
+            f"[Source: Jira Attachment | Issue: {issue_key} | File: {filename} | "
+            f"Page: {page_num} | Method: {page_method}]"
+        )
+        page_locator = {
+            **parent_locator,
+            "page_number": page_num,
+            "extraction_method": page_method,
+            "ocr_confidence": conf,
+            "ocr_uncertainty": uncertainty,
+        }
+        for piece in recursive_token_split(
+            page_text,
+            prefix=page_prefix,
+            budgeter=budgeter,
+            target_tokens=target_tokens,
+            overlap_tokens=20,
+        ):
+            child_idx += 1
+            out.append(
+                build_candidate(
+                    workspace_id=workspace_id,
+                    project_key=project_key,
+                    source_type="jira",
+                    record_id=record_id,
+                    revision_id=revision_id,
+                    parent_chunk_id=parent.id,
+                    chunk_type="attachment_page",
+                    chunk_index=child_idx,
+                    technique="jira_attachment_extraction",
+                    raw_text=piece,
+                    prefix=page_prefix,
+                    source_locator=page_locator,
+                    access_scope_key=access_scope_key,
+                    budgeter=budgeter,
+                    is_parent=False,
+                    is_synthetic=att_is_synthetic,
+                    event_time=event_time,
+                    extra_entity_keys=(issue_key,),
+                )
+            )
+    return out

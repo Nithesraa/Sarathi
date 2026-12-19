@@ -21,6 +21,6 @@ Use the separated templates in `deploy/env/` (placeholders only — never commit
 - [.github/workflows/ci.yml](file:///d:/Pearl_Thoughts/sarathi-rag-demo/.github/workflows/ci.yml)
 
 ## 4. Hosting & Sizing Estimates (Estimated — Not Measured Production Capacity)
-- **Local Demo (verified):** 8 GB RAM, 4–10 vCPU, CPU-only ONNX (`516.82 MB` backend Peak Working Set RAM), ~5 GB disk for caches/DB.
+- **Local Demo (verified):** 8 GB RAM, 4–10 vCPU, CPU-only ONNX + Tesseract OCR (`611.44 MB` peak process-tree memory including OCR subprocesses), ~5 GB disk for caches/DB.
 - **Small Company Pilot (estimated):** 4 vCPU, 8–16 GB RAM, 30 GB SSD.
 - **Production (estimated):** 8+ vCPU, 16–32 GB RAM, managed PostgreSQL 16 + pgvector, dedicated internal Ollama/enterprise LLM host if running local models.

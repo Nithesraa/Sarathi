@@ -227,6 +227,66 @@ export function DeliveryEpisodesScreen({
                         </ul>
                       </div>
                     )}
+
+                    {Array.isArray((s as Record<string, unknown>).deployments) &&
+                      ((s as Record<string, unknown>).deployments as unknown[]).length > 0 && (
+                        <div>
+                          <p className="text-[11px] font-semibold text-stone-500">
+                            Deployments &amp; Delivery Activity
+                          </p>
+                          <ul className="mt-1 list-disc space-y-1 pl-4 text-xs text-stone-800">
+                            {((s as Record<string, unknown>).deployments as Record<string, unknown>[]).map(
+                              (d, i) => (
+                                <li key={i}>
+                                  {String(d.environment ?? "env")}:{" "}
+                                  <span className="font-medium">
+                                    {String(d.current_status ?? "Unverified")}
+                                  </span>
+                                  {d.sha ? ` (${String(d.sha).slice(0, 8)})` : ""}
+                                </li>
+                              )
+                            )}
+                          </ul>
+                        </div>
+                      )}
+
+                    {Array.isArray((s as Record<string, unknown>).client_feedback) &&
+                      ((s as Record<string, unknown>).client_feedback as unknown[]).length > 0 && (
+                        <div>
+                          <p className="text-[11px] font-semibold text-stone-500">
+                            Client Feedback
+                          </p>
+                          <ul className="mt-1 list-disc space-y-1 pl-4 text-xs text-stone-800">
+                            {((s as Record<string, unknown>).client_feedback as Record<string, unknown>[]).map(
+                              (c, i) => (
+                                <li key={i}>
+                                  {String(c.author_name ?? "Client")} ({String(c.author_role ?? "commenter")}):{" "}
+                                  {String(c.body_text ?? "")}
+                                </li>
+                              )
+                            )}
+                          </ul>
+                        </div>
+                      )}
+
+                    {Array.isArray((s as Record<string, unknown>).attachments) &&
+                      ((s as Record<string, unknown>).attachments as unknown[]).length > 0 && (
+                        <div>
+                          <p className="text-[11px] font-semibold text-stone-500">
+                            Extracted Attachments
+                          </p>
+                          <ul className="mt-1 list-disc space-y-1 pl-4 text-xs text-stone-800">
+                            {((s as Record<string, unknown>).attachments as Record<string, unknown>[]).map(
+                              (a, i) => (
+                                <li key={i}>
+                                  {String(a.filename ?? "attachment")} ({String(a.extraction_method ?? "text")},{" "}
+                                  {String(a.page_count ?? 1)}p)
+                                </li>
+                              )
+                            )}
+                          </ul>
+                        </div>
+                      )}
                   </div>
 
                   <div className="rounded-md border border-amber-200/80 bg-amber-50/40 p-4 space-y-3">

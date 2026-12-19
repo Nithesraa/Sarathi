@@ -45,7 +45,12 @@ from app.retrieval.reranker import MiniLmOnnxReranker
 from app.storage.models import (
     Chunk,
     DeliveryEpisode,
+    GitHubCommit,
+    GitHubDeployment,
+    GitHubPullRequest,
     IndexJob,
+    JiraAttachment,
+    JiraComment,
     Principal,
     SecurityAuditEvent,
     SharedConversationAudience,
@@ -518,6 +523,75 @@ def get_overview(
                     "teams_conversations": src_counts.get("teams", 0),
                     "teams_messages": teams_msg_count,
                     "jira": src_counts.get("jira", 0),
+                    "github_commits": int(
+                        session.execute(
+                            select(func.count(GitHubCommit.id)).where(
+                                GitHubCommit.workspace_id == ctx.workspace_id,
+                                GitHubCommit.access_scope_key.in_(ctx.scope_keys),
+                            )
+                        ).scalar_one()
+                        or 0
+                    ),
+                    "github_prs": int(
+                        session.execute(
+                            select(func.count(GitHubPullRequest.id)).where(
+                                GitHubPullRequest.workspace_id == ctx.workspace_id,
+                                GitHubPullRequest.access_scope_key.in_(ctx.scope_keys),
+                            )
+                        ).scalar_one()
+                        or 0
+                    ),
+                    "github_deployments": int(
+                        session.execute(
+                            select(func.count(GitHubDeployment.id)).where(
+                                GitHubDeployment.workspace_id == ctx.workspace_id,
+                                GitHubDeployment.access_scope_key.in_(ctx.scope_keys),
+                            )
+                        ).scalar_one()
+                        or 0
+                    ),
+                    "jira_comments": int(
+                        session.execute(
+                            select(func.count(JiraComment.id)).where(
+                                JiraComment.workspace_id == ctx.workspace_id,
+                                JiraComment.access_scope_key.in_(ctx.scope_keys),
+                                JiraComment.is_deleted.is_(False),
+                            )
+                        ).scalar_one()
+                        or 0
+                    ),
+                    "jira_attachments": int(
+                        session.execute(
+                            select(func.count(JiraAttachment.id)).where(
+                                JiraAttachment.workspace_id == ctx.workspace_id,
+                                JiraAttachment.access_scope_key.in_(ctx.scope_keys),
+                                JiraAttachment.is_deleted.is_(False),
+                            )
+                        ).scalar_one()
+                        or 0
+                    ),
+                    "jira_attachments_completed": int(
+                        session.execute(
+                            select(func.count(JiraAttachment.id)).where(
+                                JiraAttachment.workspace_id == ctx.workspace_id,
+                                JiraAttachment.access_scope_key.in_(ctx.scope_keys),
+                                JiraAttachment.is_deleted.is_(False),
+                                JiraAttachment.extraction_status == "completed",
+                            )
+                        ).scalar_one()
+                        or 0
+                    ),
+                    "jira_attachments_failed": int(
+                        session.execute(
+                            select(func.count(JiraAttachment.id)).where(
+                                JiraAttachment.workspace_id == ctx.workspace_id,
+                                JiraAttachment.access_scope_key.in_(ctx.scope_keys),
+                                JiraAttachment.is_deleted.is_(False),
+                                JiraAttachment.extraction_status == "failed",
+                            )
+                        ).scalar_one()
+                        or 0
+                    ),
                 },
                 chunk_counts={
                     "total": total_chunks,

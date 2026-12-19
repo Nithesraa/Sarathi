@@ -10,11 +10,18 @@ ISSUE_KEY_RE = re.compile(r"\b([A-Z]{2,10}-\d+)\b")
 
 QueryRoute = Literal[
     "exact_jira_lookup",
+    "exact_deployment_lookup",
     "temporal_delivery",
     "cross_source",
     "semantic",
     "keyword",
 ]
+
+_EXACT_DEPLOYMENT_PATTERNS = (
+    r"\bhas\s+[a-z]{2,10}-\d+\s+been\s+deployed\b",
+    r"\b(?:staging|production)\s+deployment\s+status\b",
+    r"\bdeployment\s+status\s+(?:of|for)\b",
+)
 
 _EXACT_STATUS_PATTERNS = (
     r"\bwhat is the (?:recorded |current )?status\b",
@@ -44,7 +51,19 @@ _CROSS_SOURCE_HINTS = (
     "qa",
     "commit",
     "committed",
+    "deploy",
+    "deployed",
+    "deployment",
+    "production",
+    "screenshot",
+    "pdf",
+    "docx",
+    "client",
+    "feedback",
+    "attachment",
+    "approval",
     "why is",
+    "why did",
     "even though",
 )
 
@@ -76,6 +95,14 @@ def route_query(question: str) -> RoutedQuery:
             issue_keys=issue_keys,
             bypass_retrieval=True,
             is_count_query=is_count,
+        )
+
+    if any(re.search(pat, q_lower) for pat in _EXACT_DEPLOYMENT_PATTERNS):
+        return RoutedQuery(
+            route="exact_deployment_lookup",
+            issue_keys=issue_keys,
+            bypass_retrieval=True,
+            is_count_query=False,
         )
 
     if any(re.search(pat, q_lower) for pat in _TEMPORAL_PATTERNS):

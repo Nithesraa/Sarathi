@@ -9,5 +9,7 @@
 | Backend Framework | `fastapi`, `uvicorn`, `pydantic`, `sqlalchemy`, `alembic`, `psycopg` | MIT / BSD |
 | Parsing | `markdown-it-py`, `beautifulsoup4` | MIT |
 | Gemini SDK | `google-genai` (`3.7.0`) | Apache-2.0 |
+| Document Extraction | `pypdf` (`7.4.1`), `pypdfium2` (`5.15.2`), `python-docx` (`1.2.0`), `lxml` (`6.2.1`) | BSD-3-Clause / Apache-2.0 / MIT |
+| Image & OCR | `Pillow` (`13.0.0`), `pytesseract` (`0.3.13`), `Tesseract-OCR` (`5.4.0.20240606`) | MIT-CMU / Apache-2.0 |
 | Frontend | `react`, `vite`, `tailwindcss`, `lucide-react` | MIT / ISC |
 | Testing | `pytest`, `ruff`, `vitest`, `@playwright/test` | MIT / Apache-2.0 |

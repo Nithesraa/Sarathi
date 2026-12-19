@@ -11,8 +11,12 @@ from sqlalchemy import select, update
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.chunking.common import CHUNKING_VERSION, ChunkCandidate
+from app.chunking.github_activity_chunker import (
+    GITHUB_ACTIVITY_SUBTYPES,
+    chunk_github_activity,
+)
 from app.chunking.github_chunker import chunk_github_markdown
-from app.chunking.jira_chunker import chunk_jira_issue
+from app.chunking.jira_chunker import chunk_jira_issue, chunk_jira_subrecord
 from app.chunking.teams_chunker import chunk_teams_conversation
 from app.chunking.token_budget import DualTokenizerBudgeter
 from app.storage.models import Chunk, SourceRecord, SourceRevision, Workspace
@@ -64,6 +68,20 @@ def _chunk_record(
     teams_gap_minutes: int,
 ) -> list[ChunkCandidate]:
     if record.source_type == "github":
+        subtype = str((revision.raw_payload or {}).get("record_subtype") or "")
+        if subtype in GITHUB_ACTIVITY_SUBTYPES:
+            return chunk_github_activity(
+                workspace_id=record.workspace_id,
+                project_key=record.project_key,
+                record_id=record.id,
+                revision_id=revision.id,
+                access_scope_key=record.access_scope_key,
+                raw_payload=revision.raw_payload,
+                normalized_text=revision.normalized_text,
+                budgeter=budgeter,
+                is_synthetic=is_synthetic,
+                event_time=revision.event_time,
+            )
         return chunk_github_markdown(
             workspace_id=record.workspace_id,
             project_key=record.project_key,
@@ -91,6 +109,20 @@ def _chunk_record(
             event_time=revision.event_time,
         )
     if record.source_type == "jira":
+        subtype = str((revision.raw_payload or {}).get("record_subtype") or "")
+        if subtype in {"jira_comment", "jira_attachment_extracted"}:
+            return chunk_jira_subrecord(
+                workspace_id=record.workspace_id,
+                project_key=record.project_key,
+                record_id=record.id,
+                revision_id=revision.id,
+                access_scope_key=record.access_scope_key,
+                raw_payload=revision.raw_payload,
+                normalized_text=revision.normalized_text,
+                budgeter=budgeter,
+                is_synthetic=is_synthetic,
+                event_time=revision.event_time,
+            )
         return chunk_jira_issue(
             workspace_id=record.workspace_id,
             project_key=record.project_key,

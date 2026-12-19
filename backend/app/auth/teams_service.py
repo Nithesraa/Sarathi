@@ -40,6 +40,22 @@ _CANONICAL_SUGGESTED_QUESTIONS = {
     "what is the current status of pay-104?",
     "who approved the production release for pay-104?",
     "what is rag and how does sarathi's rag pipeline work?",
+    "what changes were committed for pay-104?",
+    "has pay-104 been deployed to production?",
+    "why did the latest deployment fail?",
+    "what feedback did the client provide for pay-104?",
+    "what error is shown in the attached screenshot?",
+    "what requirements are mentioned in the attached pdf?",
+    "what acceptance criteria are mentioned in the docx?",
+    "jira says done, but has the implementation actually been successfully deployed?",
+    "has the client-reported issue been resolved?",
+    "what evidence is missing before release approval?",
+    "what is the staging deployment status of pay-104?",
+    "what error is shown in checkout-timeout-error.png attached to pay-104?",
+    "what requirements are mentioned in merchant-requirements.pdf?",
+    "what feedback is documented in client-feedback.docx?",
+    "why is pay-104's friday release at risk?",
+    "is pay-104 ready for production release?",
 }
 
 
