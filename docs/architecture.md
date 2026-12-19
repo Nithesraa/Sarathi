@@ -17,16 +17,17 @@ flowchart LR
     GUARD -->|Synthetic Demo Only| GEM["Gemini 3.5 Flash-Lite (Free Tier)"]
 ```
 
-## 2. Three-Source Ingestion Pipeline
+## 2. Three-Source Ingestion Pipeline (Markdown, Activity & Multimodal)
 
 ```mermaid
 flowchart TD
-    GH["GitHub Markdown Fixtures"] --> NORM["Canonical Normalizer + Hash"]
-    TM["Teams JSON Conversations"] --> NORM
-    JR["Jira JSON Issues + Changelog"] --> NORM
+    GH["GitHub Docs + Commits + PRs + Workflows + Deployments"] --> NORM["Canonical Normalizer + Hash"]
+    TM["Teams JSON / Graph Conversations"] --> NORM
+    JR["Jira Issues + Comments + Attachments"] --> OCR["Local Extraction & Tesseract OCR (PDF/PNG/JPG/DOCX/CSV/TXT/MD)"]
+    OCR --> NORM
     NORM --> ID["Deterministic UUIDv5 IDs"]
-    ID --> REV["SourceRevision + Tombstone Check"]
-    REV --> PG[("PostgreSQL (sarathi_app + RLS)")]
+    ID --> REV["SourceRevision + Tombstone Check + Attachment ACL"]
+    REV --> PG[("PostgreSQL (sarathi_app + Forced RLS)")]
 ```
 
 ## 3. GitHub Structural & Recursive Chunking

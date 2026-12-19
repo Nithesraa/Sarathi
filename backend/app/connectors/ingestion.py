@@ -258,6 +258,24 @@ def build_live_teams_graph_scope(
     return connector, scope
 
 
+_SECONDARY_PIPELINE_PREFIXES = (
+    "gh-commit:",
+    "gh-pr:",
+    "gh-wf:",
+    "gh-workflow:",
+    "gh-check:",
+    "gh-deploy:",
+    "jira-comment:",
+    "jira-attachment:",
+    "jira-attachment-text:",
+)
+
+
+def _is_secondary_pipeline_record(external_id: str) -> bool:
+    """Return True for records reconciled by dedicated activity/comment/attachment pipelines."""
+    return external_id.startswith(_SECONDARY_PIPELINE_PREFIXES)
+
+
 def run_connector_ingestion(
     session_factory: sessionmaker[Session],
     *,
@@ -438,6 +456,8 @@ def run_connector_ingestion(
                     .all()
                 )
                 for rec in existing_records:
+                    if _is_secondary_pipeline_record(rec.external_id):
+                        continue
                     if rec.external_id not in seen_external_ids:
                         tombstone_source_record(
                             session, workspace_id=workspace_id, record_id=rec.id

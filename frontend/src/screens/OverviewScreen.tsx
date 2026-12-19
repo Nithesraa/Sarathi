@@ -129,10 +129,21 @@ export function OverviewScreen({
             <div className="rounded-lg border border-stone-200 bg-white p-4">
               <div className="flex items-center gap-2 text-xs font-medium text-stone-500">
                 <KanbanSquare className="h-4 w-4 text-emerald-800" />
-                Jira Issues
+                Jira Issues &amp; Attachments
               </div>
               <p className="mt-2 text-2xl font-semibold text-stone-900">
                 {overview.source_counts.jira}
+              </p>
+              <p className="mt-1 text-xs text-stone-600">
+                Comments: {(overview.source_counts as Record<string, number>).jira_comments ?? 0} ·{" "}
+                Attachments:{" "}
+                {(overview.source_counts as Record<string, number>).jira_attachments_completed ?? 0}/
+                {(overview.source_counts as Record<string, number>).jira_attachments ?? 0}
+              </p>
+              <p className="mt-0.5 text-[11px] text-stone-500">
+                Commits: {(overview.source_counts as Record<string, number>).github_commits ?? 0} ·{" "}
+                PRs: {(overview.source_counts as Record<string, number>).github_prs ?? 0} ·{" "}
+                Deployments: {(overview.source_counts as Record<string, number>).github_deployments ?? 0}
               </p>
             </div>
 

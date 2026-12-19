@@ -1,0 +1,2 @@
+PAY-104 Payment Gateway Notes
+Sandbox credentials must be provisioned before Friday release.

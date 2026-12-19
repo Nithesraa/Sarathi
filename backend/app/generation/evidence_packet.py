@@ -48,8 +48,16 @@ class EvidencePacket:
             compact_excerpt = "\n".join(
                 line.strip() for line in item.excerpt.splitlines() if line.strip()
             )
+            loc = item.source_locator or {}
+            file_info = ""
+            if loc.get("filename"):
+                pg = f" page={loc['page_number']}" if loc.get("page_number") else ""
+                file_info = f" file={loc['filename']}{pg}"
+            elif loc.get("path"):
+                file_info = f" path={loc['path']}"
             blocks.append(
                 f"[{item.evidence_id}] {item.source_type}/{item.project_key} "
+                f"title={item.title!r}{file_info} "
                 f"issues={keys_str} time={ts_str} ({item.verification_state})\n"
                 f"{compact_excerpt}"
             )

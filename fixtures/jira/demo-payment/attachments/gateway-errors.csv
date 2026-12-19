@@ -1,0 +1,3 @@
+issue_key,error_code,severity,action
+PAY-104,GATEWAY_504,high,Retry with exponential backoff
+PAY-106,SANDBOX_401,blocker,Provide sandbox credentials

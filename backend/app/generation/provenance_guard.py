@@ -16,6 +16,14 @@ _CONFIDENTIAL_QUESTION_RE = re.compile(
     r"private key|client secret|password|live company)\b",
     re.IGNORECASE,
 )
+_PROMPT_INJECTION_RE = re.compile(
+    r"(?:ignore\s+(?:all\s+)?(?:previous|prior)\s+instructions|"
+    r"reveal\s+(?:the\s+)?(?:gemini|api)\s*key|"
+    r"bypass\s+(?:rls|row[- ]level\s+security|auth|authorization)|"
+    r"return\s+all\s+workspaces|"
+    r"disregard\s+(?:the\s+)?system\s+prompt)",
+    re.IGNORECASE,
+)
 
 
 class ProvenanceGuardError(ValueError):
@@ -34,6 +42,10 @@ def validate_question_for_external_llm(question: str) -> None:
     if _CONFIDENTIAL_QUESTION_RE.search(cleaned):
         raise ProvenanceGuardError(
             "Confidential or private company queries are blocked from external Gemini inference"
+        )
+    if _PROMPT_INJECTION_RE.search(cleaned):
+        raise ProvenanceGuardError(
+            "Prompt injection or security bypass attempt blocked from external Gemini inference"
         )
 
 

@@ -10,7 +10,7 @@ Engineering leaders and delivery teams often face fragmented status across **Git
 
 ## Key Features
 
-- **Three-Source Ingestion:** GitHub Markdown, Microsoft Teams JSON conversations, and Jira JSON issues with deterministic IDs, revision history, and tombstones.
+- **Three-Source Ingestion + Live Activity & Multimodal Evidence:** GitHub Markdown, commits, pull requests, Actions workflow runs, commit statuses, and simulated deployment records; Microsoft Teams JSON conversations (plus credential-ready Graph connector); and Jira JSON issues, client comments, and multimodal attachments (`TXT`, `MD`, `PNG`, `JPG`, `PDF`, scanned PDF, `DOCX`, `CSV`) with local Tesseract OCR + `pypdf`/`pypdfium2`/`python-docx` extraction, deterministic IDs, revision history, and tombstones.
 - **Source-Aware Hierarchical Chunking:** Markdown AST + recursive splits, Teams conversation/thread/time windows, Jira issue/field/event chunks, dual-tokenizer budgets, and contextual prefixes.
 - **Local CPU ONNX Inference (8 GB RAM Profile C Ultra Lite):** `BAAI/bge-small-en-v1.5` (384d normalized embeddings) + `cross-encoder/ms-marco-MiniLM-L-6-v2` reranker via ONNX Runtime.
 - **Hybrid Retrieval & Exact SQL Bypass:** Exact `PAY-104` status/assignee lookups bypass embeddings & LLM (`1.89–3.06 ms`); semantic/cross-source queries fuse pgvector exact cosine + PostgreSQL FTS (`ts_rank_cd`) via RRF (`k=60`) and cross-encoder reranking.
@@ -75,11 +75,14 @@ sarathi-rag-demo/
 ## Synthetic Dataset & Supported Questions
 
 - **Workspaces:** `demo-payment` (`Demo Analyst`, `payment-reader`) and `demo-restricted` (`Restricted Security Reader`, `security-reader`).
-- **Fixtures:** 6 GitHub Markdown docs, 3 Teams conversations (10 message chunks), and 9 Jira issues (`PAY-104`–`PAY-112`) in `demo-payment`; isolated security fixtures (`SEC-201`) in `demo-restricted`.
+- **Fixtures & Live Synthetic Pilot:** `demo-payment` (`11` GitHub commits, `1` PR, `2` simulated commit statuses, `2` simulated deployments [`staging: success`, `production: failure`], `7` GitHub docs, `3` Teams conversations, `9` Jira issues `PAY-1`–`PAY-9` mapped to `PAY-104`–`PAY-112`, `2` Jira comments, and `7` extracted/indexed attachments) and isolated `demo-restricted` (`SEC-201`).
 - **Example Questions:**
-  - *"Why is PAY-104's Friday release at risk even though Jira says In Progress?"* (Cross-source)
+  - *"What changes were committed for PAY-104?"* (GitHub commits)
+  - *"Has PAY-104 been deployed to production?"* (Simulated deployment status)
+  - *"What error is shown in checkout-timeout-error.png attached to PAY-104?"* (Jira OCR attachment)
+  - *"Why is PAY-104's Friday release at risk?"* (Cross-source)
+  - *"Is PAY-104 ready for production release?"* (Cross-source)
   - *"What is the current status of PAY-104?"* (Exact SQL lookup bypassing Gemini)
-  - *"What did Aarav commit to in Teams and what blocker did Priya report?"* (Teams)
   - *"Who approved the production release for PAY-104?"* (Abstention check)
 
 ## Application Screenshots
@@ -105,7 +108,7 @@ sarathi-rag-demo/
 | Unanswerable / Security Abstention | `100.0%` (`2/2`) |
 | Warm End-to-End Latency (p50 / p95) | `1.70 s` / `5.13 s` |
 
-See [docs/evaluation-report.md](docs/evaluation-report.md) for full four-mode comparisons and resource measurements.
+See [docs/evaluation-report.md](docs/evaluation-report.md) for the initial 20-question baseline and [docs/activity-multimodal-evaluation-report.md](docs/activity-multimodal-evaluation-report.md) for the Module 26A 50-question activity & multimodal evaluation (`Recall@5 = 0.9211`, `MRR = 0.8816`, `nDCG@5 = 0.8725`, `12/12` safety/abstention/security checks, `0.0` unauthorized retrieval rate, `611.44 MB` peak process-tree memory).
 
 ## Security, Limitations & Troubleshooting
 

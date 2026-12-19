@@ -240,25 +240,120 @@ def build_workspace_episodes(
                 ev.event_time,
             )
 
-        # Cross-source GitHub & Teams linked evidence
+        # Cross-source GitHub, Jira sub-records & Teams linked evidence
+        commits: list[dict[str, Any]] = []
+        pull_requests: list[dict[str, Any]] = []
+        workflows: list[dict[str, Any]] = []
+        deployments: list[dict[str, Any]] = []
+        client_feedback: list[dict[str, Any]] = []
+        attachments: list[dict[str, Any]] = []
+
         for _, lrec, lrev in linked_rows:
+            lpayload = lrev.raw_payload or {}
+            lsub = str(lpayload.get("record_subtype") or "")
             if lrec.source_type == "github":
-                requirements.append(
+                if lsub == "github_commit":
+                    commits.append(
+                        {
+                            "sha": lpayload.get("sha"),
+                            "message": lpayload.get("message"),
+                            "author": lpayload.get("author"),
+                            "source_url": lrec.origin_url,
+                        }
+                    )
+                    _add_ev(
+                        lrec.id, lrev.id, "github", lrec.access_scope_key,
+                        "commit", lrev.normalized_text[:300], lrev.event_time,
+                    )
+                elif lsub == "github_pr":
+                    pull_requests.append(
+                        {
+                            "pr_number": lpayload.get("pr_number"),
+                            "title": lpayload.get("title"),
+                            "state": lpayload.get("state"),
+                            "merged": lpayload.get("merged"),
+                            "source_url": lrec.origin_url,
+                        }
+                    )
+                    _add_ev(
+                        lrec.id, lrev.id, "github", lrec.access_scope_key,
+                        "pull_request", lrev.normalized_text[:300], lrev.event_time,
+                    )
+                elif lsub in {"github_workflow", "github_check"}:
+                    workflows.append(
+                        {
+                            "name": lpayload.get("workflow_name") or lpayload.get("name"),
+                            "conclusion": lpayload.get("conclusion"),
+                            "head_sha": lpayload.get("head_sha"),
+                            "source_url": lrec.origin_url,
+                        }
+                    )
+                    _add_ev(
+                        lrec.id, lrev.id, "github", lrec.access_scope_key,
+                        "workflow", lrev.normalized_text[:300], lrev.event_time,
+                    )
+                elif lsub == "github_deployment":
+                    statuses = lpayload.get("statuses") or []
+                    dep_status = lpayload.get("current_status") or (
+                        str(statuses[-1].get("state") or "Unverified") if statuses else "Unverified"
+                    )
+                    deployments.append(
+                        {
+                            "environment": lpayload.get("environment"),
+                            "sha": lpayload.get("sha"),
+                            "current_status": dep_status,
+                            "source_url": lrec.origin_url,
+                        }
+                    )
+                    _add_ev(
+                        lrec.id, lrev.id, "github", lrec.access_scope_key,
+                        "deployment", lrev.normalized_text[:300], lrev.event_time,
+                    )
+                else:
+                    requirements.append(
+                        {
+                            "title": lrec.title,
+                            "external_id": lrec.external_id,
+                            "record_id": str(lrec.id),
+                            "excerpt": lrev.normalized_text[:280],
+                        }
+                    )
+                    _add_ev(
+                        lrec.id,
+                        lrev.id,
+                        "github",
+                        lrec.access_scope_key,
+                        "requirement",
+                        lrev.normalized_text[:400],
+                        lrev.event_time,
+                    )
+            elif lrec.source_type == "jira" and lsub == "jira_comment":
+                client_feedback.append(
                     {
-                        "title": lrec.title,
-                        "external_id": lrec.external_id,
-                        "record_id": str(lrec.id),
-                        "excerpt": lrev.normalized_text[:280],
+                        "comment_id": lpayload.get("comment_id"),
+                        "author_name": lpayload.get("author_name"),
+                        "author_role": lpayload.get("author_role"),
+                        "body_text": lpayload.get("body_text") or lrev.normalized_text[:240],
+                        "source_url": lrec.origin_url,
                     }
                 )
                 _add_ev(
-                    lrec.id,
-                    lrev.id,
-                    "github",
-                    lrec.access_scope_key,
-                    "requirement",
-                    lrev.normalized_text[:400],
-                    lrev.event_time,
+                    lrec.id, lrev.id, "jira", lrec.access_scope_key,
+                    "client_feedback", lrev.normalized_text[:300], lrev.event_time,
+                )
+            elif lrec.source_type == "jira" and lsub == "jira_attachment_extracted":
+                attachments.append(
+                    {
+                        "attachment_id": lpayload.get("attachment_id"),
+                        "filename": lpayload.get("filename"),
+                        "extraction_method": lpayload.get("extraction_method"),
+                        "page_count": lpayload.get("page_count"),
+                        "source_url": lrec.origin_url,
+                    }
+                )
+                _add_ev(
+                    lrec.id, lrev.id, "jira", lrec.access_scope_key,
+                    "attachment", lrev.normalized_text[:300], lrev.event_time,
                 )
             elif lrec.source_type == "teams":
                 for msg in lrev.raw_payload.get("normalized_messages") or []:
@@ -335,16 +430,38 @@ def build_workspace_episodes(
         if not commitments:
             limitations.append("No explicit Teams delivery commitment found for this issue.")
 
+        prod_statuses = [
+            d["current_status"] for d in deployments if d.get("environment") == "production"
+        ]
+        stg_statuses = [
+            d["current_status"] for d in deployments if d.get("environment") == "staging"
+        ]
+        prod_state = prod_statuses[-1] if prod_statuses else "Unverified"
+        stg_state = stg_statuses[-1] if stg_statuses else "Unverified"
+        if js.status == "Done" and prod_state != "success":
+            conflicts.append(
+                f"Jira marks {js.issue_key} as Done, but production deployment status is "
+                f"'{prod_state}'."
+            )
+
         summary_payload = {
             "recorded_state": {
                 "status": js.status,
                 "priority": js.priority or "unknown",
                 "assignee": js.assignee or "unknown",
                 "due_date": js.due_date.isoformat() if js.due_date else "unknown",
+                "staging_deployment": stg_state,
+                "production_deployment": prod_state,
             },
             "intended_requirements": requirements,
             "explicit_commitments": commitments,
             "reported_blockers": blockers,
+            "commits": commits,
+            "pull_requests": pull_requests,
+            "workflows": workflows,
+            "deployments": deployments,
+            "client_feedback": client_feedback,
+            "attachments": attachments,
             "dependencies": dependencies,
             "historical_changes": historical_changes,
             "conflicts": conflicts,
@@ -447,7 +564,7 @@ def list_authorized_episodes(
                 item for item in (summary.get(key) or [])
                 if item.get("record_id") in authorized_rec_ids
             ]
-        if not summary["reported_blockers"]:
+        if not summary["reported_blockers"] and not summary.get("deployments"):
             summary["conflicts"] = []
             summary["inferred_risks"] = []
 

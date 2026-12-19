@@ -32,6 +32,16 @@ def _format_citation_line(cit: dict[str, Any]) -> str:
         detail_parts.append(loc["path"])
     if isinstance(loc.get("issue_key"), str):
         detail_parts.append(loc["issue_key"])
+    if isinstance(loc.get("sha"), str):
+        detail_parts.append(f"sha:{loc['sha'][:8]}")
+    if isinstance(loc.get("environment"), str):
+        status_str = loc.get("current_status") or "Unverified"
+        detail_parts.append(f"{loc['environment']}:{status_str}")
+    if isinstance(loc.get("filename"), str):
+        page_str = f" p.{loc['page_number']}" if isinstance(loc.get("page_number"), int) else ""
+        detail_parts.append(f"{loc['filename']}{page_str}")
+    if isinstance(loc.get("author_role"), str) and isinstance(loc.get("comment_id"), str):
+        detail_parts.append(f"comment:{loc['comment_id']} ({loc['author_role']})")
     if isinstance(loc.get("channel"), str):
         detail_parts.append(loc["channel"])
     elif isinstance(loc.get("conversation_id"), str):

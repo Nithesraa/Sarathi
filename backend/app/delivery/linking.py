@@ -249,6 +249,31 @@ def extract_and_link_workspace_entities(
                 ):
                     outcome.verified_links += 1
 
+        elif rec.source_type == "jira":
+            subtype = str((rev.raw_payload or {}).get("record_subtype") or "")
+            if subtype in {"jira_comment", "jira_attachment", "jira_attachment_extracted"}:
+                etype = "comment" if subtype == "jira_comment" else "attachment"
+                ent, _ = _get_or_create_entity(
+                    session,
+                    workspace_id=workspace_id,
+                    entity_type=etype,
+                    canonical_key=rec.external_id,
+                    display_name=rec.title,
+                    project_key=rec.project_key,
+                    source_type="jira",
+                    access_scope_key=rec.access_scope_key,
+                    record_id=rec.id,
+                    revision_id=rev.id,
+                    metadata={
+                        "record_subtype": subtype,
+                        "issue_key": rev.raw_payload.get("issue_key"),
+                        "comment_id": rev.raw_payload.get("comment_id"),
+                        "attachment_id": rev.raw_payload.get("attachment_id"),
+                    },
+                )
+                record_entities[rec.id] = ent
+                outcome.entities_by_source["jira"] += 1
+
         elif rec.source_type == "github":
             ent, _ = _get_or_create_entity(
                 session,
@@ -284,6 +309,19 @@ def extract_and_link_workspace_entities(
             outcome.entities_by_source["teams"] += 1
 
     # Pass 2: Explicit cross-source & dependency links (never by shared person name!)
+    sha_to_issue_keys: dict[str, set[str]] = {}
+    for _, rev in rows:
+        pl = rev.raw_payload or {}
+        sub = str(pl.get("record_subtype") or "")
+        if sub in {"github_commit", "github_pr"}:
+            keys_found = set(pl.get("issue_keys") or []) | set(
+                ISSUE_KEY_RE.findall(rev.normalized_text)
+            )
+            for sha_field in ("sha", "head_sha", "merge_commit_sha"):
+                sval = str(pl.get(sha_field) or "").strip()
+                if sval:
+                    sha_to_issue_keys.setdefault(sval, set()).update(keys_found)
+
     for rec, rev in rows:
         src_ent = record_entities.get(rec.id)
         if src_ent is None:
@@ -314,9 +352,46 @@ def extract_and_link_workspace_entities(
                         ):
                             outcome.verified_links += 1
 
+        elif rec.source_type == "jira":
+            subtype = str((rev.raw_payload or {}).get("record_subtype") or "")
+            issue_key = str((rev.raw_payload or {}).get("issue_key") or "")
+            if not issue_key:
+                m_key = ISSUE_KEY_RE.search(rec.external_id)
+                issue_key = m_key.group(1) if m_key else ""
+            if subtype in {"jira_comment", "jira_attachment", "jira_attachment_extracted"} and (
+                issue_key in jira_entities
+            ):
+                tgt_ent, _ = jira_entities[issue_key]
+                rel = (
+                    "has_comment"
+                    if subtype == "jira_comment"
+                    else (
+                        "extracted_attachment"
+                        if subtype == "jira_attachment_extracted"
+                        else "attached_to"
+                    )
+                )
+                if _add_link_if_new(
+                    session,
+                    workspace_id=workspace_id,
+                    source_entity=src_ent,
+                    target_entity=tgt_ent,
+                    relationship_type=rel,
+                    verification_state="verified",
+                    evidence_record_id=rec.id,
+                    evidence_revision_id=rev.id,
+                    access_scope_key=rec.access_scope_key,
+                    evidence_excerpt=rev.normalized_text[:300],
+                ):
+                    outcome.verified_links += 1
+
         elif rec.source_type in {"github", "teams"}:
             # Exact issue-key matching within the SAME workspace & compatible project
-            mentioned_keys = tuple(dict.fromkeys(ISSUE_KEY_RE.findall(rev.normalized_text)))
+            pl = rev.raw_payload or {}
+            direct_keys = list(ISSUE_KEY_RE.findall(rev.normalized_text))
+            sha_val = str(pl.get("sha") or pl.get("head_sha") or "").strip()
+            sha_keys = list(sha_to_issue_keys.get(sha_val, ())) if sha_val else []
+            mentioned_keys = tuple(dict.fromkeys([*direct_keys, *sha_keys]))
             for key in mentioned_keys:
                 if key not in jira_entities:
                     continue

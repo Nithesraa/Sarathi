@@ -24,6 +24,7 @@ from app.storage.models import (
     DeliveryEvent,
     Entity,
     EntityLink,
+    GitHubDeployment,
     JiraIssueState,
     SourceRecord,
     SourceRevision,
@@ -84,6 +85,20 @@ class RetrievalDiagnostics:
 
 
 @dataclass(frozen=True)
+class ExactDeploymentLookupResult:
+    """Structured exact SQL deployment status without calling Gemini."""
+
+    repository: str
+    environment: str
+    sha: str
+    current_status: str
+    updated_at: datetime
+    record_id: uuid.UUID
+    source_url: str | None
+    description: str | None
+
+
+@dataclass(frozen=True)
 class RetrievalResult:
     """Complete output of authorized retrieval pipeline."""
 
@@ -91,6 +106,7 @@ class RetrievalResult:
     exact_lookups: tuple[ExactJiraLookupResult, ...]
     selected_evidence: tuple[RerankedEvidence, ...]
     diagnostics: RetrievalDiagnostics
+    deployment_lookups: tuple[ExactDeploymentLookupResult, ...] = ()
 
 
 def _authorized_dense_search(
@@ -244,6 +260,57 @@ def run_authorized_retrieval(
 
     if routed.bypass_retrieval:
         t_sql = time.perf_counter()
+        if routed.route == "exact_deployment_lookup":
+            deps = (
+                session.execute(
+                    select(GitHubDeployment)
+                    .join(SourceRecord, SourceRecord.id == GitHubDeployment.record_id)
+                    .where(
+                        GitHubDeployment.workspace_id == workspace_id,
+                        GitHubDeployment.access_scope_key.in_(scope_keys),
+                        SourceRecord.access_scope_key.in_(scope_keys),
+                        SourceRecord.is_deleted.is_(False),
+                    )
+                    .order_by(
+                        GitHubDeployment.environment.asc(),
+                        GitHubDeployment.updated_at.desc(),
+                    )
+                )
+                .scalars()
+                .all()
+            )
+            dep_results = tuple(
+                ExactDeploymentLookupResult(
+                    repository=d.repository,
+                    environment=d.environment,
+                    sha=d.sha,
+                    current_status=d.current_status or "Unverified",
+                    updated_at=d.updated_at,
+                    record_id=d.record_id,
+                    source_url=d.source_url,
+                    description=(
+                        d.status_history[-1].get("description")
+                        if d.status_history
+                        else None
+                    ),
+                )
+                for d in deps
+            )
+            timings["exact_sql_ms"] = round((time.perf_counter() - t_sql) * 1000, 2)
+            timings["total_ms"] = round((time.perf_counter() - t_total) * 1000, 2)
+            return RetrievalResult(
+                route=routed.route,
+                exact_lookups=(),
+                selected_evidence=(),
+                deployment_lookups=dep_results,
+                diagnostics=RetrievalDiagnostics(
+                    route=routed.route,
+                    bypassed_retrieval=True,
+                    reranking_used=False,
+                    fallback_reason="Bypassed retrieval for exact structured deployment lookup",
+                    timings_ms=timings,
+                ),
+            )
         exact = _run_exact_jira_sql(
             session,
             workspace_id=workspace_id,
@@ -481,6 +548,98 @@ def run_authorized_retrieval(
                             parent_text=None,
                         )
                     )
+
+    # Targeted activity & attachment-evidence expansion
+    q_low = question.lower()
+    target_subtypes: list[str] = []
+    if any(tok in q_low for tok in ("deploy", "deployed", "deployment")):
+        target_subtypes.append("github_deployment")
+    if any(tok in q_low for tok in ("commit", "committed")):
+        target_subtypes.append("github_commit")
+    if any(
+        tok in q_low
+        for tok in (
+            "screenshot",
+            "attached",
+            "attachment",
+            "pdf",
+            "docx",
+            "csv",
+            ".png",
+            ".jpg",
+            ".jpeg",
+            ".txt",
+            ".md",
+            "word document",
+        )
+    ):
+        target_subtypes.append("attachment_page")
+    if target_subtypes and (
+        not source_types or "github" in source_types or "jira" in source_types
+    ):
+        dep_stmt = (
+            select(Chunk)
+            .join(SourceRecord, SourceRecord.id == Chunk.record_id)
+            .where(
+                Chunk.workspace_id == workspace_id,
+                Chunk.chunk_type.in_(target_subtypes),
+                Chunk.is_parent.is_(False),
+                Chunk.is_active.is_(True),
+                Chunk.index_state == "ready",
+                Chunk.access_scope_key.in_(scope_keys),
+                SourceRecord.is_deleted.is_(False),
+            )
+            .order_by(Chunk.event_time.desc().nullslast(), Chunk.chunk_index.asc())
+            .limit(30)
+        )
+        candidates = list(session.execute(dep_stmt).scalars().all())
+        def _att_priority(c: Chunk) -> int:
+            fname = str((c.source_locator or {}).get("filename") or "").lower()
+            if not fname:
+                return 2
+            if fname in q_low:
+                return 0
+            ext = fname.rsplit(".", 1)[-1] if "." in fname else ""
+            if ext and f" {ext}" in f" {q_low} " or (ext and ext in q_low.split()):
+                return 0
+            return 1
+
+        candidates.sort(key=_att_priority)
+        has_exact_match = any(_att_priority(c) == 0 for c in candidates)
+        prioritized_extra: list[RerankedEvidence] = []
+        for d_chunk in candidates:
+            if has_exact_match and _att_priority(d_chunk) != 0:
+                continue
+            if len(prioritized_extra) >= 3:
+                break
+            norm_key = " ".join(d_chunk.raw_text.split())
+            if norm_key in seen_texts:
+                continue
+            seen_texts.add(norm_key)
+            prioritized_extra.append(
+                RerankedEvidence(
+                    chunk_id=d_chunk.id,
+                    record_id=d_chunk.record_id,
+                    parent_chunk_id=d_chunk.parent_chunk_id,
+                    source_type=d_chunk.source_type,
+                    chunk_type=d_chunk.chunk_type,
+                    raw_text=d_chunk.raw_text,
+                    embedding_text=d_chunk.embedding_text,
+                    source_locator=d_chunk.source_locator or {},
+                    entity_keys=tuple(d_chunk.entity_keys or ()),
+                    dense_rank=None,
+                    dense_score=None,
+                    lexical_rank=None,
+                    lexical_score=None,
+                    rrf_rank=1,
+                    rrf_score=0.0,
+                    rerank_score=None,
+                    final_rank=len(prioritized_extra) + 1,
+                    parent_text=None,
+                )
+            )
+        if prioritized_extra:
+            selected_evidence = (prioritized_extra + selected_evidence)[:8]
 
     timings["total_ms"] = round((time.perf_counter() - t_total) * 1000, 2)
 

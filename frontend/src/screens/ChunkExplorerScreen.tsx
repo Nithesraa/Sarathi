@@ -33,6 +33,7 @@ export function ChunkExplorerScreen({
   onAuthExpired,
 }: ChunkExplorerScreenProps) {
   const [sourceFilter, setSourceFilter] = useState<SourceType | "">("");
+  const [chunkTypeFilter, setChunkTypeFilter] = useState("");
   const [issueKey, setIssueKey] = useState("");
   const [projectKey, setProjectKey] = useState("");
   const [includeParents, setIncludeParents] = useState(false);
@@ -52,6 +53,7 @@ export function ChunkExplorerScreen({
       const res = await fetchChunks(token, {
         workspaceId,
         sourceType: sourceFilter,
+        chunkType: chunkTypeFilter || undefined,
         issueKey,
         projectKey,
         includeParents,
@@ -72,6 +74,7 @@ export function ChunkExplorerScreen({
     token,
     workspaceId,
     sourceFilter,
+    chunkTypeFilter,
     issueKey,
     projectKey,
     includeParents,
@@ -146,6 +149,32 @@ export function ChunkExplorerScreen({
             <option value="github">GitHub</option>
             <option value="teams">Teams</option>
             <option value="jira">Jira</option>
+          </select>
+        </div>
+
+        <div>
+          <label
+            htmlFor="chunk-subtype-filter"
+            className="block text-[11px] font-medium text-stone-500 uppercase"
+          >
+            Subtype
+          </label>
+          <select
+            id="chunk-subtype-filter"
+            value={chunkTypeFilter}
+            onChange={(e) => {
+              setOffset(0);
+              setChunkTypeFilter(e.target.value);
+            }}
+            className="mt-1 w-full rounded-md border border-stone-300 bg-white px-2.5 py-1.5 text-xs text-stone-900"
+          >
+            <option value="">All subtypes</option>
+            <option value="github_commit">GitHub Commit</option>
+            <option value="github_pr">GitHub PR</option>
+            <option value="github_workflow">GitHub Workflow</option>
+            <option value="github_deployment">GitHub Deployment</option>
+            <option value="comment">Jira Comment</option>
+            <option value="attachment_page">Jira Attachment Page</option>
           </select>
         </div>
 

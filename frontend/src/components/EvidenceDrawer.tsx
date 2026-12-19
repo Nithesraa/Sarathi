@@ -210,6 +210,55 @@ export function EvidenceDrawer({
                         <span className="font-medium">Jira issue:</span> {loc.issue_key}
                       </div>
                     )}
+                    {typeof loc.sha === "string" && (
+                      <div>
+                        <span className="font-medium">Commit SHA:</span>{" "}
+                        <span className="font-mono">{loc.sha.slice(0, 12)}</span>
+                      </div>
+                    )}
+                    {typeof loc.pr_number === "number" && (
+                      <div>
+                        <span className="font-medium">Pull Request:</span> #{loc.pr_number}
+                        {typeof loc.state === "string" ? ` (${loc.state})` : ""}
+                      </div>
+                    )}
+                    {typeof loc.workflow_name === "string" && (
+                      <div>
+                        <span className="font-medium">Workflow:</span> {loc.workflow_name}
+                        {typeof loc.conclusion === "string" ? ` · ${loc.conclusion}` : ""}
+                      </div>
+                    )}
+                    {typeof loc.environment === "string" && (
+                      <div>
+                        <span className="font-medium">Deployment:</span> {loc.environment}
+                        {typeof loc.current_status === "string"
+                          ? ` · ${loc.current_status}`
+                          : " · Unverified"}
+                      </div>
+                    )}
+                    {typeof loc.author_role === "string" && (
+                      <div>
+                        <span className="font-medium">Verified Role:</span> {loc.author_role}
+                      </div>
+                    )}
+                    {typeof loc.filename === "string" && (
+                      <div>
+                        <span className="font-medium">Attachment:</span>{" "}
+                        <span className="font-mono">{loc.filename}</span>
+                        {typeof loc.page_number === "number"
+                          ? ` (Page ${loc.page_number})`
+                          : ""}
+                      </div>
+                    )}
+                    {typeof loc.extraction_method === "string" && (
+                      <div>
+                        <span className="font-medium">Extraction:</span>{" "}
+                        {loc.extraction_method}
+                        {typeof loc.ocr_confidence === "number"
+                          ? ` · OCR confidence ${loc.ocr_confidence}% (uncertainty ${typeof loc.ocr_uncertainty === "number" ? loc.ocr_uncertainty : (100 - loc.ocr_confidence).toFixed(1)}%)`
+                          : ""}
+                      </div>
+                    )}
                   </div>
                 )}
 
